@@ -3,10 +3,522 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blogs & Buying Guides | Mahalakshmi Steel Hardware & Fabrication Peenya</title>
+  <title>Blogs &amp; Buying Guides | Mahalakshmi Steel Hardware &amp; Fabrication Peenya</title>
   <meta name="description" content="Helpful guides on choosing Jindal SS grades (202 vs 304 vs 316), water tank sizes, plumbing pipes, and custom SS fabrication in Peenya, T-Dasarahalli, Bengaluru.">
   <link rel="canonical" href="https://mahalakshmisteelhardware.com/blogs.html">
   <link rel="stylesheet" href="style.css?v=2">
+
+  <style>
+    /* Scoped Styles for blogs.html — 100% compatible with style.css?v=2 */
+    .blg-page {
+      --blg-dark: #0f172a;
+      --blg-slate: #1e293b;
+      --blg-muted: #475569;
+      --blg-border: #e2e8f0;
+      --blg-bg: #f8fafc;
+      --blg-white: #ffffff;
+      --blg-gold: #d97706;
+      --blg-gold-soft: #fef3c7;
+      --blg-red: #dc2626;
+      --blg-red-soft: #fee2e2;
+      --blg-blue: #1d4ed8;
+      --blg-blue-soft: #dbeafe;
+      --blg-green: #16a34a;
+      --blg-green-dark: #15803d;
+      --blg-green-soft: #dcfce7;
+      --blg-radius: 14px;
+      --blg-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      background: var(--blg-bg);
+      color: var(--blg-dark);
+      padding-bottom: 56px;
+    }
+
+    .blg-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .blg-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(29, 78, 216, 0.18), transparent 40%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 38px 0 42px;
+      border-bottom: 4px solid var(--blg-gold);
+    }
+
+    .blg-breadcrumb {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .blg-breadcrumb a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    .blg-breadcrumb a:hover {
+      color: #fbbf24;
+    }
+
+    .blg-hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .blg-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .blg-hero h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .blg-hero-sub {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0 0 20px;
+      max-width: 650px;
+    }
+
+    .blg-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .blg-trust-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Search Panel */
+    .blg-search-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: var(--blg-radius);
+      padding: 20px;
+    }
+
+    .blg-search-panel label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .blg-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .blg-search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #ffffff;
+      color: var(--blg-dark);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .blg-search-box input:focus {
+      border-color: #f59e0b;
+    }
+
+    .blg-search-clear {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .blg-search-clear.visible {
+      display: flex;
+    }
+
+    .blg-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .blg-quick-tags span {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .blg-qtag {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .blg-qtag:hover {
+      background: var(--blg-gold);
+      border-color: var(--blg-gold);
+      color: #ffffff;
+    }
+
+    /* Sticky Topic Toolbar */
+    .blg-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--blg-border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      padding: 12px 0;
+    }
+
+    .blg-toolbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .blg-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .blg-pill {
+      white-space: nowrap;
+      border: 1px solid var(--blg-border);
+      background: var(--blg-bg);
+      color: var(--blg-slate);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .blg-pill:hover {
+      background: #e2e8f0;
+    }
+    .blg-pill.active {
+      background: var(--blg-dark);
+      color: #ffffff;
+      border-color: var(--blg-dark);
+    }
+
+    .blg-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--blg-green);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .blg-wa-btn:hover {
+      background: var(--blg-green-dark);
+      transform: translateY(-1px);
+    }
+
+    .blg-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 16px;
+      font-size: 0.88rem;
+      color: var(--blg-muted);
+    }
+
+    /* Balanced 2x2 Blog Cards */
+    .blg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .blg-card {
+      background: var(--blg-white);
+      border: 1px solid var(--blg-border);
+      border-radius: var(--blg-radius);
+      box-shadow: var(--blg-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .blg-card.is-hidden {
+      display: none !important;
+    }
+    .blg-card--blue { border-top: 5px solid var(--blg-blue); }
+    .blg-card--red { border-top: 5px solid var(--blg-red); }
+    .blg-card--gold { border-top: 5px solid var(--blg-gold); }
+    .blg-card--green { border-top: 5px solid var(--blg-green); }
+
+    .blg-card-media {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: var(--blg-dark);
+    }
+    .blg-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blg-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .blg-card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blg-card-body h3 {
+      margin: 0 0 10px;
+      font-size: 1.24rem;
+      line-height: 1.32;
+      color: var(--blg-dark);
+    }
+
+    .blg-card-body p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--blg-muted);
+    }
+
+    .blg-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .blg-points li {
+      background: var(--blg-bg);
+      border: 1px solid var(--blg-border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      line-height: 1.45;
+      color: var(--blg-slate);
+    }
+
+    .blg-card-foot {
+      padding: 14px 22px;
+      background: var(--blg-bg);
+      border-top: 1px solid var(--blg-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .blg-page-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--blg-blue);
+      text-decoration: none;
+    }
+    .blg-page-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Empty State */
+    .blg-empty {
+      display: none;
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--blg-radius);
+      padding: 36px 20px;
+      margin: 20px 0;
+    }
+    .blg-empty.visible {
+      display: block;
+    }
+
+    /* Bottom Consultation Lead Funnel */
+    .blg-funnel {
+      margin-top: 32px;
+      background: #ffffff;
+      border: 1px solid var(--blg-border);
+      border-top: 6px solid var(--blg-gold);
+      border-radius: var(--blg-radius);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .blg-funnel-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+    }
+    .blg-funnel-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.32rem;
+      color: #ffffff;
+    }
+    .blg-funnel-head p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .blg-funnel-form {
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .blg-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .blg-field {
+      margin-bottom: 12px;
+    }
+    .blg-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blg-slate);
+      margin-bottom: 5px;
+    }
+    .blg-field input,
+    .blg-field select,
+    .blg-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .blg-funnel-box {
+      background: var(--blg-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .blg-funnel-box h4 {
+      margin: 0 0 8px;
+      color: #fbbf24;
+      font-size: 1.04rem;
+    }
+    .blg-funnel-box p {
+      margin: 0 0 14px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .blg-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--blg-dark) !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .blg-hero-grid,
+      .blg-grid,
+      .blg-funnel-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .blg-hero { padding: 26px 0 30px; }
+      .blg-field-row { grid-template-columns: 1fr; }
+      .blg-card-body { padding: 18px; }
+      .blg-card-foot { padding: 12px 18px; }
+      .blg-funnel-form,
+      .blg-funnel-head { padding: 16px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,7 +536,7 @@
   <div class="nav-wrap">
     <a href="index.html" class="brand">
       <img src="logo.png" alt="Mahalakshmi Logo">
-      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware & Fabrication</span></div>
+      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware &amp; Fabrication</span></div>
     </a>
     <nav>
       <a href="index.html">Home</a>
@@ -41,57 +553,202 @@
   </div>
 </header>
 
-<section>
-  <div class="container">
-    <div class="sec-title">
-      <h2>Hardware, Plumbing & SS Fabrication Guides</h2>
-      <p>Practical buying tips for homeowners, builders, and contractors in Peenya, T-Dasarahalli & across Bengaluru.</p>
+<main class="blg-page">
+  <!-- Hero -->
+  <section class="blg-hero">
+    <div class="blg-wrap">
+      <div class="blg-breadcrumb">
+        <a href="index.html">Home</a> &rsaquo; Blogs &amp; Buying Guides
+      </div>
+      <div class="blg-hero-grid">
+        <div>
+          <span class="blg-kicker">📘 Peenya Buyer's Knowledge Hub</span>
+          <h2>Hardware, Plumbing &amp; SS Fabrication Guides</h2>
+          <p class="blg-hero-sub">
+            Practical buying tips for homeowners, builders, and contractors in Peenya, T-Dasarahalli &amp; across Bengaluru — covering Jindal SS grades, tank sizes, Ashirvad &amp; Supreme pipes, and waterproofing.
+          </p>
+          <div class="blg-trust-row">
+            <span class="blg-trust-pill">✔ Jindal SS 202 / 304 / 316</span>
+            <span class="blg-trust-pill">✔ Ashirvad &amp; Supreme Pipes</span>
+            <span class="blg-trust-pill">✔ Dr. Fixit &amp; Fosroc Prep</span>
+          </div>
+        </div>
+
+        <div class="blg-search-panel">
+          <label for="blogSearchInput">🔍 Search Buying Guides</label>
+          <div class="blg-search-box">
+            <input type="search" id="blogSearchInput" placeholder="Try: SS 304, 1000L, Ashirvad, Fosroc..." autocomplete="off">
+            <button type="button" class="blg-search-clear" id="blogSearchClear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="blg-quick-tags">
+            <span>Topics:</span>
+            <button type="button" class="blg-qtag" data-query="SS 304">SS Grades</button>
+            <button type="button" class="blg-qtag" data-query="1000L">Water Tanks</button>
+            <button type="button" class="blg-qtag" data-query="Ashirvad">Pipes</button>
+            <button type="button" class="blg-qtag" data-query="Fosroc">Waterproofing</button>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="grid-3">
-      <article class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=600&q=80" alt="SS 202 vs SS 304 vs SS 316 Grade Guide">
-          <h3>SS 202 vs SS 304 vs SS 316: Which Grade Is Best for Railings & Gates?</h3>
-          <p><strong>SS 202</strong> works well for dry indoor railings on a budget. <strong>SS 304</strong> is the top choice for outdoor gates, balconies, and kitchens because it resists rust in Bengaluru rain. <strong>SS 316</strong> is marine-grade, ideal for chemical zones, swimming pools, and coastal areas.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Hi%2C%20help%20me%20choose%20the%20right%20SS%20grade%20for%20my%20project." target="_blank" rel="noopener">📲 Ask Our SS Expert</a>
-      </article>
-
-      <article class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="How to Choose the Right Water Tank Size">
-          <h3>How to Choose the Right Water Tank Size for Your Home</h3>
-          <p>A family of 4 usually needs a <strong>1000L overhead tank</strong>. For larger duplex homes or apartments, 1500L–5000L multi-layer tanks prevent overheating in summer. Pair your tank with a rainwater harvesting filter and a reliable sump cover for clean, safe storage.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20help%20picking%20a%20water%20tank%20size." target="_blank" rel="noopener">📲 Check Tank Prices</a>
-      </article>
-
-      <article class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80" alt="UPVC vs CPVC vs PVC Pipes Guide">
-          <h3>UPVC vs CPVC vs PVC Pipes: Quick Plumbing Guide</h3>
-          <p>Use <strong>CPVC</strong> for hot and cold water supply lines. Choose <strong>UPVC</strong> for cold water distribution and outdoor durability. Use <strong>PVC</strong> for drainage and sewerage. We stock Ashirvad and Supreme pipes in all standard diameters at our KIADB Road store.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20UPVC%2FCPVC%2FPVC%20pipe%20rates." target="_blank" rel="noopener">📲 Enquire Pipe Rates</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80" alt="Hardware and Waterproofing Essentials Before Painting">
-          <h3>Top 5 Hardware & Waterproofing Essentials Before Painting</h3>
-          <p>Before applying Birla or Asian Paints, protect walls from Bengaluru monsoon dampness using Dr. Fixit, Fosroc Brushbond, or Birla white cement putty. Always use the right putty blade, structure roller, and primer for a long-lasting finish.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20waterproofing%20and%20paint%20supplies." target="_blank" rel="noopener">📲 Ask About Waterproofing</a>
-      </article>
+  <!-- Sticky Filter Bar -->
+  <div class="blg-toolbar">
+    <div class="blg-wrap blg-toolbar-inner">
+      <div class="blg-pills" role="tablist">
+        <button type="button" class="blg-pill active" data-topic="all">All Guides (4)</button>
+        <button type="button" class="blg-pill" data-topic="ss">SS Fabrication</button>
+        <button type="button" class="blg-pill" data-topic="tanks">Water Tanks</button>
+        <button type="button" class="blg-pill" data-topic="plumbing">Plumbing Pipes</button>
+        <button type="button" class="blg-pill" data-topic="waterproofing">Waterproofing &amp; Paints</button>
+      </div>
+      <a href="#blogLeadFunnel" class="blg-wa-btn" style="border-radius:999px; padding:8px 16px; font-size:0.84rem;">💬 Ask Our Peenya Experts</a>
     </div>
   </div>
-</section>
+
+  <!-- Guides Section -->
+  <div class="blg-wrap">
+    <div class="blg-status">
+      <span id="blogStatus">Showing all 4 buying guides for Bengaluru &amp; Peenya projects</span>
+      <button type="button" id="blogReset" style="display:none; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.82rem;">Reset Filters</button>
+    </div>
+
+    <div class="blg-empty" id="blogEmpty">
+      <h3>No matching buying guide found</h3>
+      <p>Have a specific hardware, pipe, or SS fabrication question? Ask our Peenya store team directly on WhatsApp.</p>
+      <a class="blg-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20I%20have%20a%20material%20selection%20question." target="_blank" rel="noopener">📲 Ask on WhatsApp</a>
+    </div>
+
+    <div class="blg-grid">
+      <!-- Guide 1 -->
+      <article class="blg-card blg-card--blue" data-topic="ss">
+        <div class="blg-card-media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=600&q=80" alt="SS 202 vs SS 304 vs SS 316 Grade Guide">
+          <span class="blg-tag">Jindal SS Fabrication</span>
+        </div>
+        <div class="blg-card-body">
+          <h3>SS 202 vs SS 304 vs SS 316: Which Grade Is Best for Railings &amp; Gates?</h3>
+          <p>Selecting the right Jindal SS grade keeps railings, gates, and industrial fixtures rust-free in Bengaluru weather:</p>
+          <ul class="blg-points">
+            <li><strong>SS 202:</strong> Works well for dry indoor railings on a budget.</li>
+            <li><strong>SS 304:</strong> Top choice for outdoor gates, balconies, and kitchens because it resists rust in Bengaluru rain.</li>
+            <li><strong>SS 316:</strong> Marine-grade, ideal for chemical zones, swimming pools, and coastal areas.</li>
+          </ul>
+        </div>
+        <div class="blg-card-foot">
+          <a class="blg-page-link" href="ss-fabrication.html">Explore SS Fabrication &rarr;</a>
+          <a class="blg-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20help%20me%20choose%20the%20right%20SS%20grade%20for%20my%20project." target="_blank" rel="noopener">📲 Ask Our SS Expert</a>
+        </div>
+      </article>
+
+      <!-- Guide 2 -->
+      <article class="blg-card blg-card--red" data-topic="tanks">
+        <div class="blg-card-media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="How to Choose the Right Water Tank Size">
+          <span class="blg-tag">Water Storage Tanks</span>
+        </div>
+        <div class="blg-card-body">
+          <h3>How to Choose the Right Water Tank Size for Your Home</h3>
+          <p>Sizing your overhead tank properly ensures clean, cool water storage throughout Bengaluru summers:</p>
+          <ul class="blg-points">
+            <li><strong>Family of 4:</strong> Usually needs a <strong>1000L overhead tank</strong>.</li>
+            <li><strong>Duplex Homes / Apartments:</strong> <strong>1500L–5000L multi-layer tanks</strong> prevent overheating in summer.</li>
+            <li><strong>Clean Storage Tip:</strong> Pair your tank with a rainwater harvesting filter and a reliable sump cover.</li>
+          </ul>
+        </div>
+        <div class="blg-card-foot">
+          <a class="blg-page-link" href="water-tanks.html">View Water Tanks &rarr;</a>
+          <a class="blg-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20help%20picking%20a%20water%20tank%20size." target="_blank" rel="noopener">📲 Check Tank Prices</a>
+        </div>
+      </article>
+
+      <!-- Guide 3 -->
+      <article class="blg-card blg-card--gold" data-topic="plumbing">
+        <div class="blg-card-media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80" alt="UPVC vs CPVC vs PVC Pipes Guide">
+          <span class="blg-tag">Plumbing Pipes</span>
+        </div>
+        <div class="blg-card-body">
+          <h3>UPVC vs CPVC vs PVC Pipes: Quick Plumbing Guide</h3>
+          <p>We stock <strong>Ashirvad</strong> and <strong>Supreme</strong> pipes in all standard diameters at our KIADB Road store:</p>
+          <ul class="blg-points">
+            <li><strong>CPVC:</strong> Use for hot and cold water supply lines.</li>
+            <li><strong>UPVC:</strong> Choose for cold water distribution and outdoor durability.</li>
+            <li><strong>PVC:</strong> Use for drainage and sewerage lines.</li>
+          </ul>
+        </div>
+        <div class="blg-card-foot">
+          <a class="blg-page-link" href="plumbing.html">Browse Plumbing &rarr;</a>
+          <a class="blg-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20UPVC%2FCPVC%2FPVC%20pipe%20rates." target="_blank" rel="noopener">📲 Enquire Pipe Rates</a>
+        </div>
+      </article>
+
+      <!-- Guide 4 -->
+      <article class="blg-card blg-card--green" data-topic="waterproofing">
+        <div class="blg-card-media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80" alt="Hardware and Waterproofing Essentials Before Painting">
+          <span class="blg-tag">Paints &amp; Waterproofing</span>
+        </div>
+        <div class="blg-card-body">
+          <h3>Top 5 Hardware &amp; Waterproofing Essentials Before Painting</h3>
+          <p>Before applying <strong>Birla</strong> or <strong>Asian Paints</strong>, protect walls from Bengaluru monsoon dampness for a long-lasting finish:</p>
+          <ul class="blg-points">
+            <li><strong>Seepage Protection:</strong> Use <strong>Dr. Fixit</strong>, <strong>Fosroc Brushbond</strong>, or <strong>Birla white cement putty</strong>.</li>
+            <li><strong>Application Tools:</strong> Always pair with the right <strong>putty blade</strong>, <strong>structure roller</strong>, and <strong>primer</strong>.</li>
+          </ul>
+        </div>
+        <div class="blg-card-foot">
+          <a class="blg-page-link" href="hardware.html">Shop Paints &amp; Hardware &rarr;</a>
+          <a class="blg-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20I%20need%20waterproofing%20and%20paint%20supplies." target="_blank" rel="noopener">📲 Ask About Waterproofing</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Quick Material Guidance & Quote Lead Funnel -->
+    <section class="blg-funnel" id="blogLeadFunnel">
+      <div class="blg-funnel-head">
+        <h3>⚡ Need Help Picking the Right Grade, Pipe, or Tank Size?</h3>
+        <p>Tell us what you're building in Peenya or Bengaluru — get expert product guidance and today's rates on WhatsApp.</p>
+      </div>
+      <form class="blg-funnel-form" id="blogFunnelForm">
+        <div>
+          <div class="blg-field-row">
+            <div class="blg-field">
+              <label for="bfName">Your Name / Company *</label>
+              <input type="text" id="bfName" placeholder="e.g., Suresh / Home Renovation" required>
+            </div>
+            <div class="blg-field">
+              <label for="bfTopic">Topic / Material Needed</label>
+              <select id="bfTopic">
+                <option value="SS Grade & Custom Fabrication (202/304/316)">SS Fabrication (202 / 304 / 316)</option>
+                <option value="Water Tank Sizing & Prices">Water Tank Sizing &amp; Prices</option>
+                <option value="Ashirvad / Supreme Plumbing Pipes">Plumbing Pipes (CPVC / UPVC / PVC)</option>
+                <option value="Waterproofing & Paints (Dr. Fixit / Fosroc / Birla)">Waterproofing &amp; Paints</option>
+                <option value="General Hardware & Bulk Order">General Hardware &amp; Bulk Order</option>
+              </select>
+            </div>
+          </div>
+          <div class="blg-field" style="margin-bottom:0;">
+            <label for="bfDetails">Project Details, Sizes or Question *</label>
+            <textarea id="bfDetails" rows="3" placeholder="e.g., Need 40ft balcony railing in SS 304 or 1000L overhead tank price with sump cover..." required></textarea>
+          </div>
+        </div>
+
+        <div class="blg-funnel-box">
+          <h4>📲 Direct Peenya Expert Desk</h4>
+          <p>Skip the guesswork — send your project details directly to our counter team at No. 48, KIADB Road, Opp. T Dasarahalli Lake.</p>
+          <button type="submit" class="blg-wa-btn" style="width:100%; padding:12px 16px;">Send Question &amp; Get Rates on WhatsApp</button>
+          <a class="blg-call-btn" href="tel:9620390314">📞 Call Store: 9620390314</a>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
 
 <footer>
   <div class="footer-grid">
     <div>
-      <h4>Mahalakshmi Steel Hardware & Fabrication</h4>
+      <h4>Mahalakshmi Steel Hardware &amp; Fabrication</h4>
       <p>Quality Materials, Strong Solutions, Reliable Service!</p>
       <p style="margin-top:8px;">No. 48, Ground Floor, KIADB Road, Opp. T Dasarahalli Lake, Chokkasandra, Peenya, Bengaluru, Karnataka – 560057</p>
       <div class="social-row">
@@ -109,7 +766,7 @@
       <p><a href="blogs.html">Blogs</a> | <a href="faq.html">FAQ</a> | <a href="terms.html">Terms</a></p>
     </div>
     <div>
-      <h4>Contact & Instant Lead Desk</h4>
+      <h4>Contact &amp; Instant Lead Desk</h4>
       <p>📞 <a href="tel:9620390314">9620390314</a> / <a href="tel:8095186229">8095186229</a> / <a href="tel:9741849803">9741849803</a></p>
       <p>✉️ <a href="mailto:mahalakshmisteelhardwareandfab@gmail.com">mahalakshmisteelhardwareandfab@gmail.com</a></p>
       <p style="margin-top:10px;"><a class="social-btn soc-g" href="https://g.page/r/CcgZUCQwtE2BEBM/review" target="_blank" rel="noopener">⭐ Review Us on Google</a></p>
@@ -121,5 +778,75 @@
   <a href="tel:9620390314" class="call">📞 Call Now</a>
   <a href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20quote." target="_blank" rel="noopener" class="wa">💬 WhatsApp Quote</a>
 </div>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('blogSearchInput');
+    const clearBtn = document.getElementById('blogSearchClear');
+    const pills = document.querySelectorAll('.blg-pill');
+    const qtags = document.querySelectorAll('.blg-qtag');
+    const cards = document.querySelectorAll('.blg-card');
+    const emptyState = document.getElementById('blogEmpty');
+    const statusText = document.getElementById('blogStatus');
+    const resetBtn = document.getElementById('blogReset');
+    let activeTopic = 'all';
+
+    function filterBlogs() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle('visible', q.length > 0);
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const topicOk = activeTopic === 'all' || card.dataset.topic === activeTopic;
+        const textOk = !q || card.textContent.toLowerCase().includes(q);
+        const visible = topicOk && textOk;
+        card.classList.toggle('is-hidden', !visible);
+        if (visible) shown++;
+      });
+
+      emptyState.classList.toggle('visible', shown === 0);
+      resetBtn.style.display = (activeTopic !== 'all' || q.length > 0) ? 'inline-block' : 'none';
+      statusText.textContent = q
+        ? `Showing ${shown} guide(s) matching "${searchInput.value.trim()}"`
+        : `Showing ${shown} buying guide(s) for Bengaluru & Peenya projects`;
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeTopic = pill.dataset.topic;
+        filterBlogs();
+      });
+    });
+
+    qtags.forEach((tag) => {
+      tag.addEventListener('click', () => {
+        activeTopic = 'all';
+        pills.forEach((p) => p.classList.toggle('active', p.dataset.topic === 'all'));
+        searchInput.value = tag.dataset.query;
+        filterBlogs();
+      });
+    });
+
+    searchInput.addEventListener('input', filterBlogs);
+    clearBtn.addEventListener('click', () => { searchInput.value = ''; filterBlogs(); });
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      activeTopic = 'all';
+      pills.forEach((p) => p.classList.toggle('active', p.dataset.topic === 'all'));
+      filterBlogs();
+    });
+
+    document.getElementById('blogFunnelForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('bfName').value.trim();
+      const topic = document.getElementById('bfTopic').value;
+      const details = document.getElementById('bfDetails').value.trim();
+      const msg = `Hi Mahalakshmi Steel Hardware,\nName/Company: ${name}\nGuide Topic: ${topic}\nQuestion / Requirement: ${details}`;
+      window.open(`https://wa.me/918095186229?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  })();
+</script>
 </body>
 </html>
