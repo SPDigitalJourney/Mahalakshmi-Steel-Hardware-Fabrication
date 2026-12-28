@@ -7,6 +7,768 @@
   <meta name="description" content="Complete catalog of general hardware, power tools, Birla & Asian Paints, electrical supplies, construction materials & roofing sheets in Peenya, T-Dasarahalli, Bengaluru.">
   <link rel="canonical" href="https://mahalakshmisteelhardware.com/hardware.html">
   <link rel="stylesheet" href="style.css?v=2">
+
+  <style>
+    /* Scoped Redesign Styles for hardware.html (.hw-*) */
+    .hw-page {
+      --hw-dark: #0f172a;
+      --hw-slate: #1e293b;
+      --hw-muted: #475569;
+      --hw-border: #e2e8f0;
+      --hw-bg: #f8fafc;
+      --hw-white: #ffffff;
+      --hw-gold: #d97706;
+      --hw-gold-soft: #fef3c7;
+      --hw-red: #dc2626;
+      --hw-red-soft: #fee2e2;
+      --hw-blue: #1d4ed8;
+      --hw-blue-soft: #dbeafe;
+      --hw-green: #16a34a;
+      --hw-green-dark: #15803d;
+      --hw-green-soft: #dcfce7;
+      --hw-radius: 14px;
+      --hw-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      background: var(--hw-bg);
+      color: var(--hw-dark);
+      padding-bottom: 56px;
+    }
+
+    .hw-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero Banner */
+    .hw-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(29, 78, 216, 0.18), transparent 40%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 38px 0 42px;
+      border-bottom: 4px solid var(--hw-gold);
+    }
+
+    .hw-breadcrumb {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .hw-breadcrumb a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    .hw-breadcrumb a:hover {
+      color: #fbbf24;
+    }
+
+    .hw-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hw-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hw-hero h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .hw-hero-sub {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0 0 20px;
+      max-width: 650px;
+    }
+
+    .hw-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hw-trust-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Search Panel in Hero */
+    .hw-search-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border-radius: var(--hw-radius);
+      padding: 20px;
+    }
+
+    .hw-search-panel label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .hw-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hw-search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #ffffff;
+      color: var(--hw-dark);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .hw-search-box input:focus {
+      border-color: #f59e0b;
+    }
+
+    .hw-search-clear {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .hw-search-clear.visible {
+      display: flex;
+    }
+
+    .hw-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .hw-quick-tags span {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-right: 2px;
+    }
+    .hw-qtag {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hw-qtag:hover {
+      background: var(--hw-gold);
+      border-color: var(--hw-gold);
+      color: #ffffff;
+    }
+
+    /* Sticky Filter & Quote Bar */
+    .hw-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hw-border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      padding: 12px 0;
+    }
+
+    .hw-toolbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hw-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+      flex: 1;
+    }
+
+    .hw-pill {
+      white-space: nowrap;
+      border: 1px solid var(--hw-border);
+      background: var(--hw-bg);
+      color: var(--hw-slate);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .hw-pill:hover {
+      border-color: var(--hw-slate);
+      background: #e2e8f0;
+    }
+    .hw-pill.active {
+      background: var(--hw-dark);
+      color: #ffffff;
+      border-color: var(--hw-dark);
+    }
+
+    .hw-quote-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--hw-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      transition: background 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .hw-quote-trigger:hover {
+      background: var(--hw-green-dark);
+      transform: translateY(-1px);
+    }
+    .hw-quote-badge {
+      background: #ffffff;
+      color: var(--hw-green-dark);
+      border-radius: 999px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .hw-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 16px;
+      font-size: 0.88rem;
+      color: var(--hw-muted);
+    }
+
+    /* Category Cards */
+    .hw-cat-card {
+      background: var(--hw-white);
+      border: 1px solid var(--hw-border);
+      border-radius: var(--hw-radius);
+      box-shadow: var(--hw-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hw-cat-card.is-hidden {
+      display: none !important;
+    }
+
+    .hw-cat-card--featured {
+      margin-bottom: 24px;
+      border-top: 5px solid var(--hw-blue);
+    }
+    .hw-cat-card--gold { border-top: 5px solid var(--hw-gold); }
+    .hw-cat-card--blue { border-top: 5px solid var(--hw-blue); }
+    .hw-cat-card--red { border-top: 5px solid var(--hw-red); }
+    .hw-cat-card--green { border-top: 5px solid var(--hw-green); }
+
+    .hw-cat-head {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--hw-border);
+      align-items: center;
+    }
+
+    .hw-cat-head--compact {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 0;
+    }
+
+    .hw-cat-thumb {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .hw-cat-head--compact .hw-cat-thumb {
+      height: 185px;
+      border-radius: 0;
+    }
+
+    .hw-cat-head-body {
+      padding: 0;
+    }
+    .hw-cat-head--compact .hw-cat-head-body {
+      padding: 0 20px 16px;
+    }
+
+    .hw-cat-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hw-cat-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--hw-blue-soft);
+      color: var(--hw-blue);
+    }
+    .hw-cat-card--gold .hw-cat-num { background: var(--hw-gold-soft); color: #92400e; }
+    .hw-cat-card--red .hw-cat-num { background: var(--hw-red-soft); color: #991b1b; }
+    .hw-cat-card--green .hw-cat-num { background: var(--hw-green-soft); color: #166534; }
+
+    .hw-cat-count {
+      font-size: 0.78rem;
+      color: var(--hw-muted);
+      font-weight: 600;
+    }
+
+    .hw-cat-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      color: var(--hw-dark);
+    }
+
+    .hw-cat-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--hw-muted);
+      line-height: 1.5;
+    }
+
+    /* Subgroups inside Featured Category 1 */
+    .hw-subgroups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .hw-subgroup {
+      background: var(--hw-bg);
+      border: 1px solid var(--hw-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .hw-subgroup.is-hidden {
+      display: none !important;
+    }
+
+    .hw-subgroup-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--hw-dark);
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 2x2 Grid for Categories 2-5 */
+    .hw-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    /* Product Item Rows */
+    .hw-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .hw-cat-card--compact .hw-items-wrap {
+      padding: 16px 20px;
+      flex: 1;
+    }
+
+    .hw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.38;
+      color: #1e293b;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .hw-cat-card--compact .hw-item {
+      background: var(--hw-bg);
+    }
+
+    .hw-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .hw-item.is-hidden {
+      display: none !important;
+    }
+
+    .hw-item.is-selected {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .hw-item-name {
+      flex: 1;
+    }
+
+    .hw-item-name mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .hw-add-btn {
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hw-add-btn:hover {
+      border-color: var(--hw-green);
+      color: var(--hw-green-dark);
+    }
+    .hw-item.is-selected .hw-add-btn {
+      background: var(--hw-green);
+      border-color: var(--hw-green);
+      color: #ffffff;
+    }
+
+    /* Card Footer CTA */
+    .hw-cat-foot {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--hw-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .hw-cat-foot-note {
+      font-size: 0.8rem;
+      color: var(--hw-muted);
+    }
+
+    .hw-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--hw-green);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .hw-wa-btn:hover {
+      background: var(--hw-green-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Empty Search State */
+    .hw-empty {
+      display: none;
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--hw-radius);
+      padding: 36px 20px;
+      margin: 20px 0;
+    }
+    .hw-empty.visible {
+      display: block;
+    }
+    .hw-empty h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+    .hw-empty p {
+      margin: 0 0 18px;
+      color: var(--hw-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Bottom Bulk Order / Peenya Store Banner */
+    .hw-bulk-banner {
+      margin-top: 32px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--hw-radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: center;
+      border-left: 6px solid var(--hw-gold);
+    }
+
+    .hw-bulk-banner h3 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+    .hw-bulk-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .hw-bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .hw-call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--hw-dark) !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 9px;
+    }
+
+    /* Slide-over Quote Drawer */
+    .hw-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 999;
+      display: none;
+      justify-content: flex-end;
+    }
+    .hw-drawer-backdrop.open {
+      display: flex;
+    }
+    .hw-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.2);
+    }
+    .hw-drawer-head {
+      padding: 18px 20px;
+      background: var(--hw-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hw-drawer-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+    .hw-drawer-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .hw-drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .hw-drawer-empty {
+      text-align: center;
+      color: var(--hw-muted);
+      padding: 36px 10px;
+      font-size: 0.92rem;
+    }
+    .hw-drawer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hw-drawer-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--hw-bg);
+      border: 1px solid var(--hw-border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .hw-remove-item {
+      background: none;
+      border: none;
+      color: var(--hw-red);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .hw-drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--hw-border);
+      background: var(--hw-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hw-drawer-note {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .hw-drawer-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .hw-clear-quote {
+      background: #e2e8f0;
+      color: var(--hw-dark);
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .hw-hero-grid,
+      .hw-cat-grid,
+      .hw-bulk-banner {
+        grid-template-columns: 1fr;
+      }
+      .hw-cat-head {
+        grid-template-columns: 1fr;
+      }
+      .hw-cat-thumb {
+        height: 190px;
+      }
+      .hw-bulk-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hw-hero {
+        padding: 26px 0 30px;
+      }
+      .hw-subgroups {
+        padding: 14px;
+      }
+      .hw-cat-head {
+        padding: 16px;
+      }
+      .hw-cat-card--compact .hw-items-wrap {
+        padding: 14px 16px;
+      }
+      .hw-cat-foot {
+        padding: 12px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,7 +786,7 @@
   <div class="nav-wrap">
     <a href="index.html" class="brand">
       <img src="logo.png" alt="Mahalakshmi Logo">
-      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware & Fabrication</span></div>
+      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware &amp; Fabrication</span></div>
     </a>
     <nav>
       <a href="index.html">Home</a>
@@ -41,106 +803,339 @@
   </div>
 </header>
 
-<section>
-  <div class="container">
-    <div class="sec-title">
-      <h2>Hardware, Paints, Electrical & Building Materials Catalog</h2>
-      <p>Retail & bulk supply available at Peenya industrial pricing. Click WhatsApp on any category to check stock & rates.</p>
+<main class="hw-page">
+  <!-- Hero Section -->
+  <section class="hw-hero">
+    <div class="hw-wrap">
+      <div class="hw-breadcrumb">
+        <a href="index.html">Home</a> &rsaquo; Hardware, Paints, Electrical &amp; Building Materials
+      </div>
+      <div class="hw-hero-grid">
+        <div>
+          <span class="hw-kicker">🏭 Peenya Industrial &amp; Retail Supply Hub</span>
+          <h2>Hardware, Paints, Electrical &amp; Building Materials Catalog</h2>
+          <p class="hw-hero-sub">
+            Ready stock for factories, contractors, and homeowners across Peenya, T-Dasarahalli &amp; Bengaluru. Search items below or add products to your WhatsApp quote list for instant rates.
+          </p>
+          <div class="hw-trust-row">
+            <span class="hw-trust-pill">✔ Peenya Wholesale &amp; Retail Rates</span>
+            <span class="hw-trust-pill">✔ Genuine Brands &amp; GST Billing</span>
+            <span class="hw-trust-pill">✔ Same-Day Counter Pickup</span>
+          </div>
+        </div>
+
+        <div class="hw-search-panel">
+          <label for="hwSearchInput">🔍 Quick Search Catalog (67+ Product Lines)</label>
+          <div class="hw-search-box">
+            <input type="search" id="hwSearchInput" placeholder="Try: Birla Putty, Welding Rods, Safety Shoes, Fosroc..." autocomplete="off">
+            <button type="button" class="hw-search-clear" id="hwSearchClear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="hw-quick-tags">
+            <span>Popular:</span>
+            <button type="button" class="hw-qtag" data-query="Welding">Welding</button>
+            <button type="button" class="hw-qtag" data-query="Asian Paints">Asian Paints</button>
+            <button type="button" class="hw-qtag" data-query="Safety">Safety PPE</button>
+            <button type="button" class="hw-qtag" data-query="Dr. Fixit">Dr. Fixit</button>
+            <button type="button" class="hw-qtag" data-query="Polycarbonate">Roofing Sheets</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Category Filter & Quote Drawer Trigger -->
+  <div class="hw-toolbar">
+    <div class="hw-wrap hw-toolbar-inner">
+      <div class="hw-pills" role="tablist" aria-label="Hardware Categories">
+        <button type="button" class="hw-pill active" data-cat="all">All Categories (5)</button>
+        <button type="button" class="hw-pill" data-cat="general">1. General Hardware &amp; Tools</button>
+        <button type="button" class="hw-pill" data-cat="paints">2. Paints &amp; Wood Finishing</button>
+        <button type="button" class="hw-pill" data-cat="electrical">3. Electrical Hardware</button>
+        <button type="button" class="hw-pill" data-cat="construction">4. Construction &amp; Waterproofing</button>
+        <button type="button" class="hw-pill" data-cat="roofing">5. Roofing Sheets &amp; Nets</button>
+      </div>
+      <button type="button" class="hw-quote-trigger" id="hwOpenDrawer">
+        📝 Quote List <span class="hw-quote-badge" id="hwQuoteCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Catalog -->
+  <div class="hw-wrap">
+    <div class="hw-status-bar">
+      <span id="hwStatusText">Showing all 5 categories · Click <strong>+ Quote</strong> on any item to build an enquiry list</span>
+      <button type="button" id="hwResetAll" style="display:none; background:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.82rem; color:#0f172a;">Reset Filters</button>
     </div>
 
-    <div class="grid-3">
-      <div class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=600&q=80" alt="General Hardware & Hand Tools Peenya">
-          <h3>1. General Hardware & Hand Tools</h3>
-          <p>Everyday workshop, industrial, safety, cleaning, and agricultural hardware.</p>
-          <ul class="item-list">
-            <li>House Cleaning Materials</li><li>GI Buckets & Bundles</li><li>Wire Cutters & Testers</li>
-            <li>Water & Section Pipes</li><li>Garden Tools</li><li>Screws, Bolts & Washers</li>
-            <li>GI Fittings</li><li>Paint Brushes & Rollers</li><li>Allen Key Sets</li>
-            <li>Helmet Locks & Door Locks</li><li>Chains & Dog Chains</li><li>Plastic, Cotton & Nylon Ropes</li>
-            <li>Packing / Brown / White / Double / 3mm Tapes</li><li>Electric Tape</li><li>Spray Paint, Silicone & WD-40</li>
-            <li>Fevicol, Fevicol 203, M-Seal, Araldite, Rope Bond, Anabond, 743 Gum</li><li>Dr. Fixit Waterproofing</li>
-            <li>Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets & Aprons</li>
-            <li>Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</li><li>Pipe Cutter & Tube Level</li>
-            <li>Washing Machine Inlet/Outlet & Waste Pipes</li><li>3mm Spacers & Tags</li><li>Gas Pipe, Dustbins, Blue Drums & Water Cans</li>
-            <li>Welding, Grinding, Blower, Marble Cutter & Shining Machines</li><li>Agriculture Insecticide Sprayers</li>
-            <li>Hacksaw Frame & Blades</li><li>Cutting & Marble Cutting Blades</li><li>Buffing & Mat Wheels</li>
-            <li>Welding, SS, MS & Gas Rods</li><li>Car Cleaning, Wire & Plastic Brushes</li><li>Rivet Machine & Jhadu</li>
-            <li>SS & All Hooks</li><li>Silicone Gun, Markers, Chalk, Pencils, Scissors, Blades & Plastic Bush</li>
-          </ul>
+    <!-- Empty State -->
+    <div class="hw-empty" id="hwEmptyState">
+      <h3>No matching catalog item found</h3>
+      <p>We stock hundreds of additional industrial hardware sizes and brands at our Peenya store. Message us directly to check availability.</p>
+      <a class="hw-wa-btn" href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20am%20looking%20for%20an%20item%20not%20shown%20in%20the%20catalog." target="_blank" rel="noopener">📲 Ask on WhatsApp</a>
+    </div>
+
+    <!-- Category 1: Featured Full-Width Card with 5 Organized Sub-Groups -->
+    <article class="hw-cat-card hw-cat-card--featured" data-category="general">
+      <div class="hw-cat-head">
+        <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=600&q=80" alt="General Hardware & Hand Tools Peenya">
+        <div class="hw-cat-head-body">
+          <div class="hw-cat-meta">
+            <span class="hw-cat-num">Category 01</span>
+            <span class="hw-cat-count">33 Product Lines · 5 Sub-Sections</span>
+          </div>
+          <h3>1. General Hardware &amp; Hand Tools</h3>
+          <p>Everyday workshop, industrial, safety, cleaning, and agricultural hardware — organized for fast lookup across machines, hand tools, adhesives, PPE, and site supplies.</p>
         </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20General%20Hardware%20%26%20Tools." target="_blank" rel="noopener">📲 Enquire General Hardware</a>
       </div>
 
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80" alt="Birla Asian Paints and Wood Finishing">
-          <h3>2. Paints & Wood Finishing</h3>
-          <p>All major paint brands plus application tools and finishing products.</p>
-          <ul class="item-list">
-            <li>Birla & Asian Paints (All Brands)</li><li>Putty Blade, Kudpi & Dhooti</li>
-            <li>Thinner & Paint Remover</li><li>Steel & Wool Rollers</li>
-            <li>Structure Roller & Sponge</li><li>Wood Polish & Finishing</li>
-            <li>Hotbond</li><li>Tables, Stools & MS Stools</li>
+      <div class="hw-subgroups">
+        <!-- Subgroup A -->
+        <div class="hw-subgroup">
+          <h4 class="hw-subgroup-title">⚡ Power Tools, Blades &amp; Welding</h4>
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Welding, Grinding, Blower, Marble Cutter &amp; Shining Machines</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Welding, SS, MS &amp; Gas Rods</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Hacksaw Frame &amp; Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Cutting &amp; Marble Cutting Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Buffing &amp; Mat Wheels</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Rivet Machine &amp; Jhadu</span><button type="button" class="hw-add-btn">+ Quote</button></li>
           </ul>
         </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Paints%20%26%20Wood%20Finishing." target="_blank" rel="noopener">📲 Enquire Paints</a>
+
+        <!-- Subgroup B -->
+        <div class="hw-subgroup">
+          <h4 class="hw-subgroup-title">🔧 Hand Tools, Fasteners &amp; Locks</h4>
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Wire Cutters &amp; Testers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Allen Key Sets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Pipe Cutter &amp; Tube Level</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Screws, Bolts &amp; Washers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">GI Fittings</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">SS &amp; All Hooks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Helmet Locks &amp; Door Locks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Chains &amp; Dog Chains</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+
+        <!-- Subgroup C -->
+        <div class="hw-subgroup">
+          <h4 class="hw-subgroup-title">🧪 Adhesives, Tapes &amp; Marking</h4>
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Fevicol, Fevicol 203, M-Seal, Araldite, Rope Bond, Anabond, 743 Gum</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Dr. Fixit Waterproofing</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Spray Paint, Silicone &amp; WD-40</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Packing / Brown / White / Double / 3mm Tapes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Electric Tape</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Silicone Gun, Markers, Chalk, Pencils, Scissors, Blades &amp; Plastic Bush</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+
+        <!-- Subgroup D -->
+        <div class="hw-subgroup">
+          <h4 class="hw-subgroup-title">🦺 Safety PPE, Ropes &amp; Spacers</h4>
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets &amp; Aprons</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Plastic, Cotton &amp; Nylon Ropes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">3mm Spacers &amp; Tags</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+
+        <!-- Subgroup E -->
+        <div class="hw-subgroup">
+          <h4 class="hw-subgroup-title">🧹 Pipes, Drums, Cleaning &amp; Garden</h4>
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Water &amp; Section Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Washing Machine Inlet/Outlet &amp; Waste Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Gas Pipe, Dustbins, Blue Drums &amp; Water Cans</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">GI Buckets &amp; Bundles</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">House Cleaning Materials</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Car Cleaning, Wire &amp; Plastic Brushes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Paint Brushes &amp; Rollers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Garden Tools</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Agriculture Insecticide Sprayers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Electrical Hardware Wires Switches Fans">
-          <h3>3. Electrical Hardware</h3>
-          <p>Domestic and industrial wiring, lighting, and appliances.</p>
-          <ul class="item-list">
-            <li>Electrical Wires (All Types)</li><li>Switches & Pipes</li>
-            <li>Ceiling & Exhaust Fans</li><li>Geysers & Heaters</li>
-            <li>Tube Lights, LED Lights & Bulbs</li><li>RO Water Tanks</li>
-          </ul>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Electrical%20Hardware." target="_blank" rel="noopener">📲 Enquire Electrical</a>
+      <div class="hw-cat-foot">
+        <span class="hw-cat-foot-note">Need bulk workshop or factory supplies in Peenya?</span>
+        <a class="hw-wa-btn" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20General%20Hardware%20%26%20Tools." target="_blank" rel="noopener">📲 Enquire General Hardware</a>
       </div>
+    </article>
 
-      <div class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Construction Hardware Cement Putty Waterproofing">
-          <h3>4. Construction & Waterproofing</h3>
-          <p>Site consumables, chemicals, nets, and protective coverings.</p>
-          <ul class="item-list">
-            <li>Birla Putty & Birla White Cement</li><li>MYK & Roof Cement</li>
-            <li>Construction Grill & MS Net</li><li>Pillar Covering Bore</li>
-            <li>Tarpaulin (Black & Blue)</li><li>Waterproof Covers</li>
-            <li>Moulding Mats & Centering Nails</li><li>Covering Blocks & GI Wire</li>
-            <li>Sahyadri/Sarahaga Ropes</li><li>Fosroc Brushbond Grey Waterproofing</li>
-            <li>Pidilite Terminator Structure Preservative</li><li>Dr. Fixit Products</li>
+    <!-- Categories 2 to 5: Balanced 2x2 Grid -->
+    <div class="hw-cat-grid">
+
+      <!-- Category 2: Paints & Wood Finishing -->
+      <article class="hw-cat-card hw-cat-card--compact hw-cat-card--gold" data-category="paints">
+        <div class="hw-cat-head hw-cat-head--compact">
+          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=600&q=80" alt="Birla Asian Paints and Wood Finishing">
+          <div class="hw-cat-head-body">
+            <div class="hw-cat-meta">
+              <span class="hw-cat-num">Category 02</span>
+              <span class="hw-cat-count">8 Product Lines</span>
+            </div>
+            <h3>2. Paints &amp; Wood Finishing</h3>
+            <p>All major paint brands plus application tools and finishing products.</p>
+          </div>
+        </div>
+        <div class="hw-items-wrap">
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Birla &amp; Asian Paints (All Brands)</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Putty Blade, Kudpi &amp; Dhooti</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Thinner &amp; Paint Remover</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Steel &amp; Wool Rollers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Structure Roller &amp; Sponge</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Wood Polish &amp; Finishing</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Hotbond</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Tables, Stools &amp; MS Stools</span><button type="button" class="hw-add-btn">+ Quote</button></li>
           </ul>
         </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Construction%20Hardware." target="_blank" rel="noopener">📲 Enquire Construction</a>
+        <div class="hw-cat-foot">
+          <span class="hw-cat-foot-note">Interior, exterior &amp; industrial primers</span>
+          <a class="hw-wa-btn" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Paints%20%26%20Wood%20Finishing." target="_blank" rel="noopener">📲 Enquire Paints</a>
+        </div>
+      </article>
+
+      <!-- Category 3: Electrical Hardware -->
+      <article class="hw-cat-card hw-cat-card--compact hw-cat-card--blue" data-category="electrical">
+        <div class="hw-cat-head hw-cat-head--compact">
+          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Electrical Hardware Wires Switches Fans">
+          <div class="hw-cat-head-body">
+            <div class="hw-cat-meta">
+              <span class="hw-cat-num">Category 03</span>
+              <span class="hw-cat-count">6 Product Lines</span>
+            </div>
+            <h3>3. Electrical Hardware</h3>
+            <p>Domestic and industrial wiring, lighting, and appliances.</p>
+          </div>
+        </div>
+        <div class="hw-items-wrap">
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Electrical Wires (All Types)</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Switches &amp; Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Ceiling &amp; Exhaust Fans</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Geysers &amp; Heaters</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Tube Lights, LED Lights &amp; Bulbs</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">RO Water Tanks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+        <div class="hw-cat-foot">
+          <span class="hw-cat-foot-note">Coils, conduits, LEDs &amp; appliances</span>
+          <a class="hw-wa-btn" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Electrical%20Hardware." target="_blank" rel="noopener">📲 Enquire Electrical</a>
+        </div>
+      </article>
+
+      <!-- Category 4: Construction & Waterproofing -->
+      <article class="hw-cat-card hw-cat-card--compact hw-cat-card--red" data-category="construction">
+        <div class="hw-cat-head hw-cat-head--compact">
+          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" alt="Construction Hardware Cement Putty Waterproofing">
+          <div class="hw-cat-head-body">
+            <div class="hw-cat-meta">
+              <span class="hw-cat-num">Category 04</span>
+              <span class="hw-cat-count">12 Product Lines</span>
+            </div>
+            <h3>4. Construction &amp; Waterproofing</h3>
+            <p>Site consumables, chemicals, nets, and protective coverings.</p>
+          </div>
+        </div>
+        <div class="hw-items-wrap">
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">Birla Putty &amp; Birla White Cement</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">MYK &amp; Roof Cement</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Construction Grill &amp; MS Net</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Pillar Covering Bore</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Tarpaulin (Black &amp; Blue)</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Waterproof Covers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Moulding Mats &amp; Centering Nails</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Covering Blocks &amp; GI Wire</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Sahyadri/Sarahaga Ropes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Fosroc Brushbond Grey Waterproofing</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Pidilite Terminator Structure Preservative</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Dr. Fixit Products</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+        <div class="hw-cat-foot">
+          <span class="hw-cat-foot-note">Site-ready bags, tarpaulins &amp; sealants</span>
+          <a class="hw-wa-btn" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Construction%20Hardware." target="_blank" rel="noopener">📲 Enquire Construction</a>
+        </div>
+      </article>
+
+      <!-- Category 5: Roofing Sheets & Nets -->
+      <article class="hw-cat-card hw-cat-card--compact hw-cat-card--green" data-category="roofing">
+        <div class="hw-cat-head hw-cat-head--compact">
+          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Polycarbonate GI MS Roofing Sheets Peenya">
+          <div class="hw-cat-head-body">
+            <div class="hw-cat-meta">
+              <span class="hw-cat-num">Category 05</span>
+              <span class="hw-cat-count">8 Product Lines</span>
+            </div>
+            <h3>5. Roofing Sheets &amp; Nets</h3>
+            <p>Industrial and residential roofing, clear sheets, and safety netting.</p>
+          </div>
+        </div>
+        <div class="hw-items-wrap">
+          <ul class="hw-items">
+            <li class="hw-item"><span class="hw-item-name">PVC Sheets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Polycarbonate &amp; Clear Sheets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Acrylic &amp; Diamond Sheets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Color Coated Sheets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">GI &amp; MS Sheets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Tar Sheets &amp; Grass Mats</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Mosquito Net</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            <li class="hw-item"><span class="hw-item-name">Pigeon Net &amp; Safety Net</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+          </ul>
+        </div>
+        <div class="hw-cat-foot">
+          <span class="hw-cat-foot-note">Custom lengths &amp; thickness available</span>
+          <a class="hw-wa-btn" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Roofing%20Sheets." target="_blank" rel="noopener">📲 Enquire Roofing Sheets</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Bottom Store & Bulk Supply CTA -->
+    <div class="hw-bulk-banner">
+      <div>
+        <h3>Need a Bulk Site Quotation or Same-Day Pickup in Peenya?</h3>
+        <p>Visit us at <strong>No. 48, KIADB Road, Opp. T Dasarahalli Lake, Peenya</strong> or send your material list on WhatsApp for fast Peenya industrial pricing.</p>
       </div>
-
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Polycarbonate GI MS Roofing Sheets Peenya">
-          <h3>5. Roofing Sheets & Nets</h3>
-          <p>Industrial and residential roofing, clear sheets, and safety netting.</p>
-          <ul class="item-list">
-            <li>PVC Sheets</li><li>Polycarbonate & Clear Sheets</li>
-            <li>Acrylic & Diamond Sheets</li><li>Color Coated Sheets</li>
-            <li>GI & MS Sheets</li><li>Tar Sheets & Grass Mats</li>
-            <li>Mosquito Net</li><li>Pigeon Net & Safety Net</li>
-          </ul>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=I%20want%20prices%20for%20Roofing%20Sheets." target="_blank" rel="noopener">📲 Enquire Roofing Sheets</a>
+      <div class="hw-bulk-actions">
+        <a class="hw-call-btn" href="tel:9620390314">📞 Call 9620390314</a>
+        <a class="hw-wa-btn" href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20bulk%20hardware%20quotation." target="_blank" rel="noopener">💬 Send Material List</a>
       </div>
     </div>
   </div>
-</section>
+</main>
+
+<!-- Slide-Over Quote Drawer -->
+<div class="hw-drawer-backdrop" id="hwDrawerBackdrop" aria-hidden="true">
+  <aside class="hw-drawer" role="dialog" aria-label="Your WhatsApp Quote List">
+    <div class="hw-drawer-head">
+      <h3>📝 Your Quote List</h3>
+      <button type="button" class="hw-drawer-close" id="hwCloseDrawer" aria-label="Close Quote List">&times;</button>
+    </div>
+    <div class="hw-drawer-body">
+      <div class="hw-drawer-empty" id="hwDrawerEmpty">
+        No items added yet.<br>Click <strong>+ Quote</strong> next to any product to build a single WhatsApp enquiry list.
+      </div>
+      <ul class="hw-drawer-list" id="hwDrawerList"></ul>
+    </div>
+    <div class="hw-drawer-foot">
+      <input type="text" class="hw-drawer-note" id="hwDrawerNote" placeholder="Optional: Quantity, brand or delivery area (e.g., Peenya 2nd Stage)">
+      <div class="hw-drawer-actions">
+        <button type="button" class="hw-clear-quote" id="hwClearQuote">Clear</button>
+        <a class="hw-wa-btn" id="hwSendQuoteBtn" style="flex:1;" href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20quote." target="_blank" rel="noopener">📲 Send Quote on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
 
 <footer>
   <div class="footer-grid">
     <div>
-      <h4>Mahalakshmi Steel Hardware & Fabrication</h4>
+      <h4>Mahalakshmi Steel Hardware &amp; Fabrication</h4>
       <p>Quality Materials, Strong Solutions, Reliable Service!</p>
       <p style="margin-top:8px;">No. 48, Ground Floor, KIADB Road, Opp. T Dasarahalli Lake, Chokkasandra, Peenya, Bengaluru, Karnataka – 560057</p>
       <div class="social-row">
@@ -158,7 +1153,7 @@
       <p><a href="blogs.html">Blogs</a> | <a href="faq.html">FAQ</a> | <a href="terms.html">Terms</a></p>
     </div>
     <div>
-      <h4>Contact & Instant Lead Desk</h4>
+      <h4>Contact &amp; Instant Lead Desk</h4>
       <p>📞 <a href="tel:9620390314">9620390314</a> / <a href="tel:8095186229">8095186229</a> / <a href="tel:9741849803">9741849803</a></p>
       <p>✉️ <a href="mailto:mahalakshmisteelhardwareandfab@gmail.com">mahalakshmisteelhardwareandfab@gmail.com</a></p>
       <p style="margin-top:10px;"><a class="social-btn soc-g" href="https://g.page/r/CcgZUCQwtE2BEBM/review" target="_blank" rel="noopener">⭐ Review Us on Google</a></p>
@@ -170,5 +1165,225 @@
   <a href="tel:9620390314" class="call">📞 Call Now</a>
   <a href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20quote." target="_blank" rel="noopener" class="wa">💬 WhatsApp Quote</a>
 </div>
+
+<script>
+  (function () {
+    const searchInput = document.getElementById('hwSearchInput');
+    const searchClear = document.getElementById('hwSearchClear');
+    const pills = document.querySelectorAll('.hw-pill');
+    const quickTags = document.querySelectorAll('.hw-qtag');
+    const categoryCards = document.querySelectorAll('.hw-cat-card');
+    const emptyState = document.getElementById('hwEmptyState');
+    const statusText = document.getElementById('hwStatusText');
+    const resetBtn = document.getElementById('hwResetAll');
+
+    // Quote Drawer Elements
+    const quoteCountEl = document.getElementById('hwQuoteCount');
+    const openDrawerBtn = document.getElementById('hwOpenDrawer');
+    const closeDrawerBtn = document.getElementById('hwCloseDrawer');
+    const drawerBackdrop = document.getElementById('hwDrawerBackdrop');
+    const drawerList = document.getElementById('hwDrawerList');
+    const drawerEmpty = document.getElementById('hwDrawerEmpty');
+    const drawerNote = document.getElementById('hwDrawerNote');
+    const clearQuoteBtn = document.getElementById('hwClearQuote');
+    const sendQuoteBtn = document.getElementById('hwSendQuoteBtn');
+
+    let activeCat = 'all';
+    const selectedItems = new Set();
+
+    // Store clean original item labels for safe highlight/restore
+    document.querySelectorAll('.hw-item').forEach((item) => {
+      const nameEl = item.querySelector('.hw-item-name');
+      item.dataset.rawName = nameEl.textContent.trim();
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function highlightText(text, query) {
+      if (!query) return escapeHtml(text);
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${safeQ})`, 'gi');
+      return escapeHtml(text).replace(regex, '<mark>$1</mark>');
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim();
+      const lowerQ = query.toLowerCase();
+      searchClear.classList.toggle('visible', query.length > 0);
+
+      let visibleCategories = 0;
+      let visibleItemsTotal = 0;
+
+      categoryCards.forEach((card) => {
+        const cat = card.dataset.category;
+        const catMatches = activeCat === 'all' || activeCat === cat;
+
+        if (!catMatches) {
+          card.classList.add('is-hidden');
+          return;
+        }
+
+        const items = card.querySelectorAll('.hw-item');
+        let cardVisibleItems = 0;
+
+        items.forEach((item) => {
+          const raw = item.dataset.rawName;
+          const nameEl = item.querySelector('.hw-item-name');
+          const matches = !lowerQ || raw.toLowerCase().includes(lowerQ);
+
+          item.classList.toggle('is-hidden', !matches);
+          nameEl.innerHTML = matches ? highlightText(raw, query) : escapeHtml(raw);
+          if (matches) cardVisibleItems++;
+        });
+
+        // Hide empty subgroups in Category 1 when searching
+        card.querySelectorAll('.hw-subgroup').forEach((sub) => {
+          const subVisible = sub.querySelectorAll('.hw-item:not(.is-hidden)').length > 0;
+          sub.classList.toggle('is-hidden', !subVisible);
+        });
+
+        const showCard = cardVisibleItems > 0;
+        card.classList.toggle('is-hidden', !showCard);
+        if (showCard) {
+          visibleCategories++;
+          visibleItemsTotal += cardVisibleItems;
+        }
+      });
+
+      emptyState.classList.toggle('visible', visibleCategories === 0);
+      const isFiltered = activeCat !== 'all' || query.length > 0;
+      resetBtn.style.display = isFiltered ? 'inline-block' : 'none';
+
+      if (query) {
+        statusText.innerHTML = `Found <strong>${visibleItemsTotal}</strong> matching product line(s) across <strong>${visibleCategories}</strong> category(ies) for "<strong>${escapeHtml(query)}</strong>"`;
+      } else if (activeCat !== 'all') {
+        statusText.innerHTML = `Showing <strong>${visibleItemsTotal}</strong> product lines in selected category · Click <strong>+ Quote</strong> to add items`;
+      } else {
+        statusText.innerHTML = `Showing all 5 categories · Click <strong>+ Quote</strong> on any item to build an enquiry list`;
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCat = pill.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    quickTags.forEach((tag) => {
+      tag.addEventListener('click', () => {
+        activeCat = 'all';
+        pills.forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
+        searchInput.value = tag.dataset.query;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      applyFilters();
+      searchInput.focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      activeCat = 'all';
+      pills.forEach((p) => p.classList.toggle('active', p.dataset.cat === 'all'));
+      applyFilters();
+    });
+
+    // Quote Builder Logic
+    function updateQuoteUI() {
+      quoteCountEl.textContent = selectedItems.size;
+
+      document.querySelectorAll('.hw-item').forEach((item) => {
+        const raw = item.dataset.rawName;
+        const btn = item.querySelector('.hw-add-btn');
+        const isSel = selectedItems.has(raw);
+        item.classList.toggle('is-selected', isSel);
+        btn.textContent = isSel ? '✓ Added' : '+ Quote';
+      });
+
+      drawerList.innerHTML = '';
+      drawerEmpty.style.display = selectedItems.size === 0 ? 'block' : 'none';
+
+      selectedItems.forEach((name) => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = name;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'hw-remove-item';
+        rm.textContent = 'Remove';
+        rm.addEventListener('click', () => {
+          selectedItems.delete(name);
+          updateQuoteUI();
+        });
+        li.appendChild(span);
+        li.appendChild(rm);
+        drawerList.appendChild(li);
+      });
+
+      updateWhatsAppLink();
+    }
+
+    function updateWhatsAppLink() {
+      const note = drawerNote.value.trim();
+      let msg = 'Hi Mahalakshmi Steel Hardware, please share prices & stock availability';
+      if (selectedItems.size > 0) {
+        msg += ' for:\n' + Array.from(selectedItems).map((item, i) => `${i + 1}. ${item}`).join('\n');
+      } else {
+        msg += ' for hardware items.';
+      }
+      if (note) {
+        msg += `\n\nNotes: ${note}`;
+      }
+      sendQuoteBtn.href = `https://wa.me/918095186229?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.hw-add-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const raw = btn.closest('.hw-item').dataset.rawName;
+        if (selectedItems.has(raw)) {
+          selectedItems.delete(raw);
+        } else {
+          selectedItems.add(raw);
+        }
+        updateQuoteUI();
+      });
+    });
+
+    openDrawerBtn.addEventListener('click', () => {
+      drawerBackdrop.classList.add('open');
+      drawerBackdrop.setAttribute('aria-hidden', 'false');
+    });
+
+    function closeDrawer() {
+      drawerBackdrop.classList.remove('open');
+      drawerBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) closeDrawer();
+    });
+
+    clearQuoteBtn.addEventListener('click', () => {
+      selectedItems.clear();
+      drawerNote.value = '';
+      updateQuoteUI();
+    });
+
+    drawerNote.addEventListener('input', updateWhatsAppLink);
+  })();
+</script>
 </body>
 </html>
