@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hardware, Paints, Electrical, Construction & Roofing | Mahalakshmi Steel Hardware Peenya</title>
+  <title>Hardware, Paints, Electrical, Construction &amp; Roofing | Mahalakshmi Steel Hardware Peenya</title>
   <meta name="description" content="Complete catalog of general hardware, power tools, Birla & Asian Paints, electrical supplies, construction materials & roofing sheets in Peenya, T-Dasarahalli, Bengaluru.">
   <link rel="canonical" href="https://mahalakshmisteelhardware.com/hardware.html">
   <link rel="stylesheet" href="style.css?v=2">
@@ -253,6 +253,29 @@
       border-color: var(--hw-dark);
     }
 
+    .hw-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hw-funnel-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--hw-gold);
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hw-funnel-jump:hover {
+      background: #b45309;
+    }
+
     .hw-quote-trigger {
       display: inline-flex;
       align-items: center;
@@ -347,7 +370,7 @@
     }
 
     .hw-cat-head--compact .hw-cat-thumb {
-      height: 185px;
+      height: 195px;
       border-radius: 0;
     }
 
@@ -400,34 +423,62 @@
       line-height: 1.5;
     }
 
-    /* Subgroups inside Featured Category 1 */
+    /* Subgroups with Free Stock Images inside Category 1 */
     .hw-subgroups {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
       padding: 20px;
     }
 
     .hw-subgroup {
       background: var(--hw-bg);
       border: 1px solid var(--hw-border);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
     .hw-subgroup.is-hidden {
       display: none !important;
     }
 
-    .hw-subgroup-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--hw-dark);
-      margin: 0 0 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #cbd5e1;
+    .hw-subgroup-media {
+      position: relative;
+      height: 140px;
+      overflow: hidden;
+      background: var(--hw-dark);
+    }
+    .hw-subgroup-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hw-subgroup:hover .hw-subgroup-media img {
+      transform: scale(1.04);
+    }
+    .hw-subgroup-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 20%, rgba(15, 23, 42, 0.86) 100%);
       display: flex;
-      align-items: center;
-      gap: 6px;
+      align-items: flex-end;
+      padding: 12px 14px;
+    }
+    .hw-subgroup-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      line-height: 1.25;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hw-subgroup-body {
+      padding: 14px;
+      flex: 1;
     }
 
     /* 2x2 Grid for Categories 2-5 */
@@ -547,6 +598,8 @@
       font-size: 0.88rem;
       padding: 10px 16px;
       border-radius: 9px;
+      border: none;
+      cursor: pointer;
       transition: background 0.18s ease, transform 0.15s ease;
     }
     .hw-wa-btn:hover {
@@ -577,48 +630,246 @@
       font-size: 0.94rem;
     }
 
-    /* Bottom Bulk Order / Peenya Store Banner */
-    .hw-bulk-banner {
-      margin-top: 32px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
+    /* 3-Step Interactive Lead Funnel */
+    .hw-funnel {
+      margin-top: 34px;
+      background: #ffffff;
+      border: 1px solid var(--hw-border);
+      border-top: 6px solid var(--hw-gold);
       border-radius: var(--hw-radius);
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 20px;
-      align-items: center;
-      border-left: 6px solid var(--hw-gold);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
     }
 
-    .hw-bulk-banner h3 {
-      margin: 0 0 8px;
-      font-size: 1.3rem;
+    .hw-funnel-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .hw-funnel-head h3 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
       color: #ffffff;
     }
-    .hw-bulk-banner p {
+    .hw-funnel-head p {
       margin: 0;
       color: #cbd5e1;
-      font-size: 0.93rem;
-      line-height: 1.55;
+      font-size: 0.92rem;
     }
-    .hw-bulk-actions {
+
+    .hw-funnel-steps-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hw-step-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .hw-step-chip.active {
+      background: var(--hw-gold);
+      border-color: var(--hw-gold);
+      color: #ffffff;
+    }
+
+    .hw-funnel-body {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .hw-funnel-step-box {
+      background: var(--hw-bg);
+      border: 1px solid var(--hw-border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .hw-funnel-step-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .hw-step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--hw-dark);
+      margin: 0 0 12px;
+    }
+    .hw-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--hw-dark);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .hw-buyer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hw-buyer-opt {
+      background: #ffffff;
+      border: 2px solid var(--hw-border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--hw-slate);
+      transition: all 0.15s ease;
+    }
+    .hw-buyer-opt small {
+      display: block;
+      font-weight: 500;
+      color: var(--hw-muted);
+      font-size: 0.74rem;
+      margin-top: 2px;
+    }
+    .hw-buyer-opt.active {
+      border-color: var(--hw-gold);
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .hw-cat-checks {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .hw-cat-check {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--hw-slate);
+    }
+    .hw-cat-check.active {
+      background: var(--hw-dark);
+      border-color: var(--hw-dark);
+      color: #ffffff;
+    }
+
+    .hw-funnel-quote-pill {
+      display: none;
+      background: var(--hw-green-soft);
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hw-funnel-quote-pill.visible {
+      display: block;
+    }
+
+    .hw-field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hw-field {
+      margin-bottom: 12px;
+    }
+    .hw-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--hw-slate);
+      margin-bottom: 5px;
+    }
+    .hw-field input,
+    .hw-field select,
+    .hw-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: #ffffff;
+      box-sizing: border-box;
+    }
+    .hw-field input:focus,
+    .hw-field select:focus,
+    .hw-field textarea:focus {
+      outline: none;
+      border-color: var(--hw-gold);
+    }
+
+    .hw-funnel-summary {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      position: sticky;
+      top: 76px;
+    }
+    .hw-funnel-summary h4 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: #fbbf24;
+    }
+    .hw-funnel-summary p {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .hw-summary-preview {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+      margin-bottom: 16px;
+      min-height: 108px;
     }
     .hw-call-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: #ffffff;
       color: var(--hw-dark) !important;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 11px 18px;
+      font-size: 0.88rem;
+      padding: 10px 16px;
       border-radius: 9px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 10px;
     }
 
     /* Slide-over Quote Drawer */
@@ -737,7 +988,7 @@
     @media (max-width: 900px) {
       .hw-hero-grid,
       .hw-cat-grid,
-      .hw-bulk-banner {
+      .hw-funnel-body {
         grid-template-columns: 1fr;
       }
       .hw-cat-head {
@@ -746,8 +997,8 @@
       .hw-cat-thumb {
         height: 190px;
       }
-      .hw-bulk-actions {
-        justify-content: flex-start;
+      .hw-funnel-summary {
+        position: static;
       }
     }
 
@@ -755,8 +1006,10 @@
       .hw-hero {
         padding: 26px 0 30px;
       }
-      .hw-subgroups {
-        padding: 14px;
+      .hw-subgroups,
+      .hw-funnel-body,
+      .hw-funnel-head {
+        padding: 16px;
       }
       .hw-cat-head {
         padding: 16px;
@@ -766,6 +1019,13 @@
       }
       .hw-cat-foot {
         padding: 12px 16px;
+      }
+      .hw-buyer-grid,
+      .hw-field-grid {
+        grid-template-columns: 1fr;
+      }
+      .hw-funnel-jump {
+        display: none;
       }
     }
   </style>
@@ -815,7 +1075,7 @@
           <span class="hw-kicker">🏭 Peenya Industrial &amp; Retail Supply Hub</span>
           <h2>Hardware, Paints, Electrical &amp; Building Materials Catalog</h2>
           <p class="hw-hero-sub">
-            Ready stock for factories, contractors, and homeowners across Peenya, T-Dasarahalli &amp; Bengaluru. Search items below or add products to your WhatsApp quote list for instant rates.
+            Ready stock for factories, contractors, and homeowners across Peenya, T-Dasarahalli &amp; Bengaluru. Search items below, add them to your quote list, or submit a fast bulk enquiry in our 3-step lead funnel.
           </p>
           <div class="hw-trust-row">
             <span class="hw-trust-pill">✔ Peenya Wholesale &amp; Retail Rates</span>
@@ -854,9 +1114,12 @@
         <button type="button" class="hw-pill" data-cat="construction">4. Construction &amp; Waterproofing</button>
         <button type="button" class="hw-pill" data-cat="roofing">5. Roofing Sheets &amp; Nets</button>
       </div>
-      <button type="button" class="hw-quote-trigger" id="hwOpenDrawer">
-        📝 Quote List <span class="hw-quote-badge" id="hwQuoteCount">0</span>
-      </button>
+      <div class="hw-toolbar-actions">
+        <a href="#leadFunnel" class="hw-funnel-jump">⚡ Quick Quote Form</a>
+        <button type="button" class="hw-quote-trigger" id="hwOpenDrawer">
+          📝 Quote List <span class="hw-quote-badge" id="hwQuoteCount">0</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -874,87 +1137,122 @@
       <a class="hw-wa-btn" href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20am%20looking%20for%20an%20item%20not%20shown%20in%20the%20catalog." target="_blank" rel="noopener">📲 Ask on WhatsApp</a>
     </div>
 
-    <!-- Category 1: Featured Full-Width Card with 5 Organized Sub-Groups -->
+    <!-- Category 1: General Hardware & Hand Tools with Free Stock Images per Sub-Section -->
     <article class="hw-cat-card hw-cat-card--featured" data-category="general">
       <div class="hw-cat-head">
         <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=600&q=80" alt="General Hardware & Hand Tools Peenya">
         <div class="hw-cat-head-body">
           <div class="hw-cat-meta">
             <span class="hw-cat-num">Category 01</span>
-            <span class="hw-cat-count">33 Product Lines · 5 Sub-Sections</span>
+            <span class="hw-cat-count">33 Product Lines · 5 Illustrated Sub-Sections</span>
           </div>
           <h3>1. General Hardware &amp; Hand Tools</h3>
-          <p>Everyday workshop, industrial, safety, cleaning, and agricultural hardware — organized for fast lookup across machines, hand tools, adhesives, PPE, and site supplies.</p>
+          <p>Everyday workshop, industrial, safety, cleaning, and agricultural hardware — organized with visual headers for fast lookup across machines, hand tools, adhesives, PPE, and site supplies.</p>
         </div>
       </div>
 
       <div class="hw-subgroups">
-        <!-- Subgroup A -->
+        <!-- Subgroup A: Power Tools, Blades & Welding -->
         <div class="hw-subgroup">
-          <h4 class="hw-subgroup-title">⚡ Power Tools, Blades &amp; Welding</h4>
-          <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Welding, Grinding, Blower, Marble Cutter &amp; Shining Machines</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Welding, SS, MS &amp; Gas Rods</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Hacksaw Frame &amp; Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Cutting &amp; Marble Cutting Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Buffing &amp; Mat Wheels</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Rivet Machine &amp; Jhadu</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-          </ul>
+          <div class="hw-subgroup-media">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1529479627062-5f1f0b88912a?auto=format&fit=crop&w=600&q=80" alt="Power Tools, Blades & Welding Machines Peenya">
+            <div class="hw-subgroup-overlay">
+              <h4 class="hw-subgroup-title">⚡ Power Tools, Blades &amp; Welding</h4>
+            </div>
+          </div>
+          <div class="hw-subgroup-body">
+            <ul class="hw-items">
+              <li class="hw-item"><span class="hw-item-name">Welding, Grinding, Blower, Marble Cutter &amp; Shining Machines</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Welding, SS, MS &amp; Gas Rods</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Hacksaw Frame &amp; Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Cutting &amp; Marble Cutting Blades</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Buffing &amp; Mat Wheels</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Rivet Machine &amp; Jhadu</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Subgroup B -->
+        <!-- Subgroup B: Hand Tools, Fasteners & Locks -->
         <div class="hw-subgroup">
-          <h4 class="hw-subgroup-title">🔧 Hand Tools, Fasteners &amp; Locks</h4>
-          <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Wire Cutters &amp; Testers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Allen Key Sets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Pipe Cutter &amp; Tube Level</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Screws, Bolts &amp; Washers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">GI Fittings</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">SS &amp; All Hooks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Helmet Locks &amp; Door Locks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Chains &amp; Dog Chains</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-          </ul>
+          <div class="hw-subgroup-media">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1649756173672-d2a4c9d2920c?auto=format&fit=crop&w=600&q=80" alt="Hand Tools, Wrench, Screws, Bolts & Fasteners">
+            <div class="hw-subgroup-overlay">
+              <h4 class="hw-subgroup-title">🔧 Hand Tools, Fasteners &amp; Locks</h4>
+            </div>
+          </div>
+          <div class="hw-subgroup-body">
+            <ul class="hw-items">
+              <li class="hw-item"><span class="hw-item-name">Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Wire Cutters &amp; Testers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Allen Key Sets</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Pipe Cutter &amp; Tube Level</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Screws, Bolts &amp; Washers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">GI Fittings</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">SS &amp; All Hooks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Helmet Locks &amp; Door Locks</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Chains &amp; Dog Chains</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Subgroup C -->
+        <!-- Subgroup C: Adhesives, Tapes & Marking -->
         <div class="hw-subgroup">
-          <h4 class="hw-subgroup-title">🧪 Adhesives, Tapes &amp; Marking</h4>
-          <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Fevicol, Fevicol 203, M-Seal, Araldite, Rope Bond, Anabond, 743 Gum</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Dr. Fixit Waterproofing</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Spray Paint, Silicone &amp; WD-40</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Packing / Brown / White / Double / 3mm Tapes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Electric Tape</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Silicone Gun, Markers, Chalk, Pencils, Scissors, Blades &amp; Plastic Bush</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-          </ul>
+          <div class="hw-subgroup-media">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1617909517054-64d4958be1c9?auto=format&fit=crop&w=600&q=80" alt="Adhesives, Packing Tapes, Sealants & Marking">
+            <div class="hw-subgroup-overlay">
+              <h4 class="hw-subgroup-title">🧪 Adhesives, Tapes &amp; Marking</h4>
+            </div>
+          </div>
+          <div class="hw-subgroup-body">
+            <ul class="hw-items">
+              <li class="hw-item"><span class="hw-item-name">Fevicol, Fevicol 203, M-Seal, Araldite, Rope Bond, Anabond, 743 Gum</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Dr. Fixit Waterproofing</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Spray Paint, Silicone &amp; WD-40</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Packing / Brown / White / Double / 3mm Tapes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Electric Tape</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Silicone Gun, Markers, Chalk, Pencils, Scissors, Blades &amp; Plastic Bush</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Subgroup D -->
+        <!-- Subgroup D: Safety PPE, Ropes & Spacers -->
         <div class="hw-subgroup">
-          <h4 class="hw-subgroup-title">🦺 Safety PPE, Ropes &amp; Spacers</h4>
-          <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets &amp; Aprons</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Plastic, Cotton &amp; Nylon Ropes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">3mm Spacers &amp; Tags</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-          </ul>
+          <div class="hw-subgroup-media">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1662309376159-b95fb193d96b?auto=format&fit=crop&w=600&q=80" alt="Safety PPE Helmets Jackets Gloves & Ropes">
+            <div class="hw-subgroup-overlay">
+              <h4 class="hw-subgroup-title">🦺 Safety PPE, Ropes &amp; Spacers</h4>
+            </div>
+          </div>
+          <div class="hw-subgroup-body">
+            <ul class="hw-items">
+              <li class="hw-item"><span class="hw-item-name">Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets &amp; Aprons</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Plastic, Cotton &amp; Nylon Ropes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">3mm Spacers &amp; Tags</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Subgroup E -->
+        <!-- Subgroup E: Pipes, Drums, Cleaning & Garden -->
         <div class="hw-subgroup">
-          <h4 class="hw-subgroup-title">🧹 Pipes, Drums, Cleaning &amp; Garden</h4>
-          <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Water &amp; Section Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Washing Machine Inlet/Outlet &amp; Waste Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Gas Pipe, Dustbins, Blue Drums &amp; Water Cans</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">GI Buckets &amp; Bundles</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">House Cleaning Materials</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Car Cleaning, Wire &amp; Plastic Brushes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Paint Brushes &amp; Rollers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Garden Tools</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-            <li class="hw-item"><span class="hw-item-name">Agriculture Insecticide Sprayers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
-          </ul>
+          <div class="hw-subgroup-media">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1640306107674-23b73a335f12?auto=format&fit=crop&w=600&q=80" alt="Pipes, Drums, Cleaning Brushes & Garden Tools">
+            <div class="hw-subgroup-overlay">
+              <h4 class="hw-subgroup-title">🧹 Pipes, Drums, Cleaning &amp; Garden</h4>
+            </div>
+          </div>
+          <div class="hw-subgroup-body">
+            <ul class="hw-items">
+              <li class="hw-item"><span class="hw-item-name">Water &amp; Section Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Washing Machine Inlet/Outlet &amp; Waste Pipes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Gas Pipe, Dustbins, Blue Drums &amp; Water Cans</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">GI Buckets &amp; Bundles</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">House Cleaning Materials</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Car Cleaning, Wire &amp; Plastic Brushes</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Paint Brushes &amp; Rollers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Garden Tools</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+              <li class="hw-item"><span class="hw-item-name">Agriculture Insecticide Sprayers</span><button type="button" class="hw-add-btn">+ Quote</button></li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -1065,7 +1363,7 @@
       <!-- Category 5: Roofing Sheets & Nets -->
       <article class="hw-cat-card hw-cat-card--compact hw-cat-card--green" data-category="roofing">
         <div class="hw-cat-head hw-cat-head--compact">
-          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Polycarbonate GI MS Roofing Sheets Peenya">
+          <img class="hw-cat-thumb" loading="lazy" src="https://images.unsplash.com/photo-1578657968266-da02d714ccc4?auto=format&fit=crop&w=600&q=80" alt="Corrugated GI MS Color Coated and Polycarbonate Roofing Sheets">
           <div class="hw-cat-head-body">
             <div class="hw-cat-meta">
               <span class="hw-cat-num">Category 05</span>
@@ -1095,23 +1393,112 @@
 
     </div>
 
-    <!-- Bottom Store & Bulk Supply CTA -->
-    <div class="hw-bulk-banner">
-      <div>
-        <h3>Need a Bulk Site Quotation or Same-Day Pickup in Peenya?</h3>
-        <p>Visit us at <strong>No. 48, KIADB Road, Opp. T Dasarahalli Lake, Peenya</strong> or send your material list on WhatsApp for fast Peenya industrial pricing.</p>
+    <!-- 3-Step Instant Hardware Lead Funnel -->
+    <section class="hw-funnel" id="leadFunnel" aria-label="Hardware Quotation Lead Funnel">
+      <div class="hw-funnel-head">
+        <div>
+          <h3>⚡ Instant 3-Step Hardware Quotation Funnel</h3>
+          <p>Get fast Peenya wholesale &amp; retail pricing on WhatsApp — auto-includes any items you added above.</p>
+        </div>
+        <div class="hw-funnel-steps-bar">
+          <span class="hw-step-chip active">1. Buyer Profile</span>
+          <span class="hw-step-chip active">2. Materials</span>
+          <span class="hw-step-chip active">3. Instant Quote</span>
+        </div>
       </div>
-      <div class="hw-bulk-actions">
-        <a class="hw-call-btn" href="tel:9620390314">📞 Call 9620390314</a>
-        <a class="hw-wa-btn" href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20bulk%20hardware%20quotation." target="_blank" rel="noopener">💬 Send Material List</a>
-      </div>
-    </div>
+
+      <form class="hw-funnel-body" id="hwLeadFunnelForm">
+        <div>
+          <!-- Step 1 -->
+          <div class="hw-funnel-step-box">
+            <h4 class="hw-step-label"><span class="hw-step-num">1</span> Who are you buying for?</h4>
+            <div class="hw-buyer-grid" id="funnelBuyerType">
+              <button type="button" class="hw-buyer-opt active" data-buyer="Peenya Factory / Industrial">
+                🏭 Factory / B2B
+                <small>Bulk &amp; GST supply</small>
+              </button>
+              <button type="button" class="hw-buyer-opt" data-buyer="Contractor / Site Engineer">
+                👷 Contractor / Builder
+                <small>Site &amp; project rates</small>
+              </button>
+              <button type="button" class="hw-buyer-opt" data-buyer="Homeowner / Retail">
+                🏠 Home / Retail
+                <small>Counter pickup</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="hw-funnel-step-box">
+            <h4 class="hw-step-label"><span class="hw-step-num">2</span> Select Categories &amp; Describe Quantities</h4>
+            <div class="hw-funnel-quote-pill" id="funnelQuoteBanner"></div>
+            <div class="hw-cat-checks" id="funnelCatChecks">
+              <button type="button" class="hw-cat-check" data-fcat="Power Tools & Welding">⚡ Power Tools &amp; Welding</button>
+              <button type="button" class="hw-cat-check" data-fcat="Fasteners & Hand Tools">🔧 Fasteners &amp; Tools</button>
+              <button type="button" class="hw-cat-check" data-fcat="Safety PPE & Ropes">🦺 Safety PPE</button>
+              <button type="button" class="hw-cat-check" data-fcat="Paints & Putty">🎨 Paints &amp; Putty</button>
+              <button type="button" class="hw-cat-check" data-fcat="Waterproofing & Cement">🧱 Waterproofing</button>
+              <button type="button" class="hw-cat-check" data-fcat="Roofing Sheets & Nets">🏠 Roofing Sheets</button>
+              <button type="button" class="hw-cat-check" data-fcat="Electrical Hardware">💡 Electrical</button>
+            </div>
+            <div class="hw-field" style="margin-bottom:0;">
+              <label for="funnelReq">Sizes, Brands or Quantities Needed</label>
+              <textarea id="funnelReq" rows="3" placeholder="e.g., 10 pairs Safety Shoes, 5 boxes Welding Rods, 20 sheets Polycarbonate 10ft..."></textarea>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="hw-funnel-step-box">
+            <h4 class="hw-step-label"><span class="hw-step-num">3</span> Contact &amp; Billing Preference</h4>
+            <div class="hw-field-grid">
+              <div class="hw-field">
+                <label for="funnelName">Your Name / Company *</label>
+                <input type="text" id="funnelName" placeholder="e.g., Kiran / Precision Tools" required>
+              </div>
+              <div class="hw-field">
+                <label for="funnelPhone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="funnelPhone" placeholder="10-digit mobile number" required>
+              </div>
+            </div>
+            <div class="hw-field-grid">
+              <div class="hw-field" style="margin-bottom:0;">
+                <label for="funnelArea">Pickup or Delivery Area</label>
+                <input type="text" id="funnelArea" placeholder="e.g., Peenya 2nd Stage / T-Dasarahalli">
+              </div>
+              <div class="hw-field" style="margin-bottom:0;">
+                <label for="funnelGst">GST Tax Invoice Needed?</label>
+                <select id="funnelGst">
+                  <option value="Yes - GST Invoice Needed">Yes — GST Invoice Needed</option>
+                  <option value="Standard Retail Bill">No — Standard Retail Bill</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview & Action Card -->
+        <aside class="hw-funnel-summary">
+          <h4>📋 Live Enquiry Preview</h4>
+          <p>Review your formatted enquiry below and launch WhatsApp to receive rates &amp; stock confirmation straight from our Peenya desk.</p>
+          <div class="hw-summary-preview" id="funnelPreview"></div>
+          <button type="submit" class="hw-wa-btn" style="width:100%; padding:13px 16px; font-size:0.95rem;">
+            📲 Get Instant Quote on WhatsApp
+          </button>
+          <a class="hw-call-btn" href="tel:9620390314">
+            📞 Prefer Calling? Call 9620390314
+          </a>
+          <p style="margin:12px 0 0; font-size:0.78rem; color:#94a3b8; text-align:center;">
+            Store: No. 48, KIADB Rd, Opp. T Dasarahalli Lake, Peenya
+          </p>
+        </aside>
+      </form>
+    </section>
   </div>
 </main>
 
 <!-- Slide-Over Quote Drawer -->
 <div class="hw-drawer-backdrop" id="hwDrawerBackdrop" aria-hidden="true">
-  <aside class="hw-drawer" role="dialog" aria-label="Your WhatsApp Quote List">
+  <aside class="drawer hw-drawer" role="dialog" aria-label="Your WhatsApp Quote List">
     <div class="hw-drawer-head">
       <h3>📝 Your Quote List</h3>
       <button type="button" class="hw-drawer-close" id="hwCloseDrawer" aria-label="Close Quote List">&times;</button>
@@ -1188,10 +1575,23 @@
     const clearQuoteBtn = document.getElementById('hwClearQuote');
     const sendQuoteBtn = document.getElementById('hwSendQuoteBtn');
 
+    // Lead Funnel Elements
+    const buyerBtns = document.querySelectorAll('.hw-buyer-opt');
+    const funnelCatBtns = document.querySelectorAll('.hw-cat-check');
+    const funnelQuoteBanner = document.getElementById('funnelQuoteBanner');
+    const funnelReq = document.getElementById('funnelReq');
+    const funnelName = document.getElementById('funnelName');
+    const funnelPhone = document.getElementById('funnelPhone');
+    const funnelArea = document.getElementById('funnelArea');
+    const funnelGst = document.getElementById('funnelGst');
+    const funnelPreview = document.getElementById('funnelPreview');
+    const funnelForm = document.getElementById('hwLeadFunnelForm');
+
     let activeCat = 'all';
+    let selectedBuyer = 'Peenya Factory / Industrial';
+    const funnelCats = new Set();
     const selectedItems = new Set();
 
-    // Store clean original item labels for safe highlight/restore
     document.querySelectorAll('.hw-item').forEach((item) => {
       const nameEl = item.querySelector('.hw-item-name');
       item.dataset.rawName = nameEl.textContent.trim();
@@ -1240,7 +1640,6 @@
           if (matches) cardVisibleItems++;
         });
 
-        // Hide empty subgroups in Category 1 when searching
         card.querySelectorAll('.hw-subgroup').forEach((sub) => {
           const subVisible = sub.querySelectorAll('.hw-item:not(.is-hidden)').length > 0;
           sub.classList.toggle('is-hidden', !subVisible);
@@ -1286,13 +1685,11 @@
     });
 
     searchInput.addEventListener('input', applyFilters);
-
     searchClear.addEventListener('click', () => {
       searchInput.value = '';
       applyFilters();
       searchInput.focus();
     });
-
     resetBtn.addEventListener('click', () => {
       searchInput.value = '';
       activeCat = 'all';
@@ -1300,7 +1697,47 @@
       applyFilters();
     });
 
-    // Quote Builder Logic
+    function buildFunnelMessage() {
+      const name = funnelName.value.trim() || '[Your Name]';
+      const phone = funnelPhone.value.trim() || '[Mobile]';
+      const area = funnelArea.value.trim() || 'Peenya / Counter Pickup';
+      const gst = funnelGst.value;
+      const req = funnelReq.value.trim();
+
+      let lines = [
+        'Hi Mahalakshmi Steel Hardware, I need a quotation:',
+        `• Buyer Type: ${selectedBuyer}`,
+        `• Name/Company: ${name}`,
+        `• Phone: ${phone}`,
+        `• Area/Pickup: ${area}`,
+        `• Billing: ${gst}`
+      ];
+
+      if (funnelCats.size > 0) {
+        lines.push(`• Categories: ${Array.from(funnelCats).join(', ')}`);
+      }
+      if (selectedItems.size > 0) {
+        lines.push('• Selected Catalog Items:');
+        Array.from(selectedItems).forEach((item, i) => {
+          lines.push(`  ${i + 1}. ${item}`);
+        });
+      }
+      if (req) {
+        lines.push(`• Quantities / Notes: ${req}`);
+      }
+      return lines.join('\n');
+    }
+
+    function updateFunnelUI() {
+      if (selectedItems.size > 0) {
+        funnelQuoteBanner.classList.add('visible');
+        funnelQuoteBanner.textContent = `✓ ${selectedItems.size} item(s) from your Quote List are automatically included below.`;
+      } else {
+        funnelQuoteBanner.classList.remove('visible');
+      }
+      funnelPreview.textContent = buildFunnelMessage();
+    }
+
     function updateQuoteUI() {
       quoteCountEl.textContent = selectedItems.size;
 
@@ -1333,6 +1770,7 @@
       });
 
       updateWhatsAppLink();
+      updateFunnelUI();
     }
 
     function updateWhatsAppLink() {
@@ -1383,6 +1821,43 @@
     });
 
     drawerNote.addEventListener('input', updateWhatsAppLink);
+
+    // Lead Funnel Events
+    buyerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buyerBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedBuyer = btn.dataset.buyer;
+        updateFunnelUI();
+      });
+    });
+
+    funnelCatBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.fcat;
+        if (funnelCats.has(cat)) {
+          funnelCats.delete(cat);
+          btn.classList.remove('active');
+        } else {
+          funnelCats.add(cat);
+          btn.classList.add('active');
+        }
+        updateFunnelUI();
+      });
+    });
+
+    [funnelReq, funnelName, funnelPhone, funnelArea, funnelGst].forEach((el) => {
+      el.addEventListener('input', updateFunnelUI);
+      el.addEventListener('change', updateFunnelUI);
+    });
+
+    funnelForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = buildFunnelMessage();
+      window.open(`https://wa.me/918095186229?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    updateFunnelUI();
   })();
 </script>
 </body>
