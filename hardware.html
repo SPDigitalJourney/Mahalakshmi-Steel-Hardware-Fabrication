@@ -477,7 +477,7 @@
 
     .hw-subgroup-body { padding: 14px; }
 
-    /* Compact 2-Column Product Tile Grid (Reduces Scroll Bloat!) */
+    /* Compact 2-Column Product Tile Grid with Real Product Thumbnails */
     .hw-items {
       list-style: none;
       margin: 0;
@@ -494,8 +494,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 7px 10px;
+      min-height: 58px;
       background: #ffffff;
       border: 1px solid var(--hw-border);
       border-radius: 9px;
@@ -507,6 +508,24 @@
     .hw-item:hover { border-color: #94a3b8; }
     .hw-item.is-hidden { display: none !important; }
     .hw-item.is-selected { background: #f0fdf4; border-color: #86efac; }
+
+    .hw-item-thumb {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--hw-border);
+      border-radius: 7px;
+      padding: 2px;
+      cursor: zoom-in;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .hw-item-thumb:hover {
+      transform: scale(1.06);
+      border-color: var(--hw-gold);
+    }
+
     .hw-item-name { flex: 1; font-weight: 500; }
     .hw-item-name mark { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; }
 
@@ -837,6 +856,61 @@
     .hw-drawer-actions { display: flex; gap: 8px; }
     .hw-clear-quote { background: #e2e8f0; color: var(--hw-dark); border: none; border-radius: 9px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
 
+    /* Product Image Zoom Lightbox */
+    .hw-img-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 19, 36, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .hw-img-modal.open { display: flex; }
+    .hw-img-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .hw-img-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--hw-dark);
+      color: #ffffff;
+    }
+    .hw-img-modal-top h4 { margin: 0; font-size: 0.96rem; color: #ffffff; line-height: 1.35; }
+    .hw-img-modal-body {
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hw-img-modal-body img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .hw-img-modal-foot {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--hw-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     @media (max-width: 1000px) {
       .hw-dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hw-subgroup--wide .hw-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -898,7 +972,7 @@
           <span class="hw-kicker">🏭 Peenya Industrial &amp; Retail Supply Hub</span>
           <h2>Hardware, Paints, Electrical &amp; Building Materials</h2>
           <p class="hw-hero-sub">
-            Ready counter stock for Peenya factories, contractors &amp; homeowners. Tap <strong>+</strong> on any item to build a multi-item WhatsApp quote, or jump straight to our 3-step quotation funnel.
+            Ready counter stock for Peenya factories, contractors &amp; homeowners. Tap any photo to zoom, click <strong>+</strong> to build a multi-item WhatsApp quote, or jump straight to our 3-step quotation funnel.
           </p>
           <div class="hw-trust-row">
             <span class="hw-trust-pill">✔ Peenya Wholesale &amp; Retail Rates</span>
@@ -908,9 +982,9 @@
         </div>
 
         <div class="hw-search-card">
-          <label for="hwSearchInput">🔍 Instant Catalog Search (67 Product Lines)</label>
+          <label for="hwSearchInput">🔍 Instant Catalog Search (71 Product Lines)</label>
           <div class="hw-search-box">
-            <input type="search" id="hwSearchInput" placeholder="Search: Birla Putty, Welding Rods, Safety Shoes, Fosroc..." autocomplete="off">
+            <input type="search" id="hwSearchInput" placeholder="Search: Birla Putty, Welding, Nuts, Safety Shoes, Fosroc..." autocomplete="off">
             <button type="button" class="hw-search-clear" id="hwSearchClear" aria-label="Clear search">&times;</button>
           </div>
           <div class="hw-quick-tags">
@@ -949,7 +1023,7 @@
         <button type="button" class="hw-dept-tile" data-jump="general">
           <span class="hw-dept-icon">🛠️</span>
           <span class="hw-dept-name">1. General Hardware &amp; Tools</span>
-          <span class="hw-dept-count">33 items · 5 sections</span>
+          <span class="hw-dept-count">37 items · 5 sections</span>
         </button>
         <button type="button" class="hw-dept-tile" data-jump="paints">
           <span class="hw-dept-icon">🎨</span>
@@ -998,7 +1072,7 @@
   <!-- Catalog Body -->
   <div class="hw-wrap">
     <div class="hw-status-bar">
-      <span id="hwStatusText">Showing all 5 categories (67 product lines) · Click <strong>+</strong> to add items to your quote</span>
+      <span id="hwStatusText">Showing all 5 categories (71 product lines) · Click any photo to zoom or <strong>+</strong> to add items to your quote</span>
       <button type="button" id="hwResetAll" style="display:none; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.82rem; color:#0f172a;">Reset Filters</button>
     </div>
 
@@ -1013,7 +1087,7 @@
     <article class="hw-cat-card hw-cat-card--featured" data-category="general" id="cat-general">
       <div class="hw-cat-top">
         <div>
-          <span class="hw-cat-num">Category 01 · 33 Product Lines</span>
+          <span class="hw-cat-num">Category 01 · 37 Product Lines</span>
           <h3>1. General Hardware &amp; Hand Tools</h3>
           <p>Organized into 5 workshop, safety, adhesive, fastener, and site-supply sections for fast lookup.</p>
         </div>
@@ -1032,7 +1106,11 @@
           </div>
           <div class="hw-subgroup-body">
             <ul class="hw-items">
-              <li class="hw-item"><span class="hw-item-name">Welding, Grinding, Blower, Marble Cutter &amp; Shining Machines</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-28-welding-grinder-combo.jpg" alt="ARC welding machine, angle grinder, cutting blades and welding rods">
+                <span class="hw-item-name">Welding, Grinding, Blower, Marble Cutter &amp; Shining Machines</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">Welding, SS, MS &amp; Gas Rods</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Hacksaw Frame &amp; Blades</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Cutting &amp; Marble Cutting Blades</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
@@ -1048,16 +1126,29 @@
             <img loading="lazy" src="https://images.unsplash.com/photo-1649756173672-d2a4c9d2920c?auto=format&fit=crop&w=600&q=80" alt="Hand Tools, Wrench, Screws, Bolts & Fasteners">
             <div class="hw-subgroup-overlay">
               <h4 class="hw-subgroup-title">🔧 Hand Tools, Fasteners &amp; Locks</h4>
-              <span class="hw-subgroup-badge">9 lines</span>
+              <span class="hw-subgroup-badge">10 lines</span>
             </div>
           </div>
           <div class="hw-subgroup-body">
             <ul class="hw-items">
-              <li class="hw-item"><span class="hw-item-name">Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-02-hand-tools-kit.jpg" alt="Pliers, spanner, tester, hammer, screwdriver, measuring tape and cutter kit">
+                <span class="hw-item-name">Files, Hole Saw Bits, Spanners, Nose Pliers, Toolkits</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">Wire Cutters &amp; Testers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Allen Key Sets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Pipe Cutter &amp; Tube Level</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Screws, Bolts &amp; Washers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-01-screws-bolts-washers.jpg" alt="Assorted screws, bolts, anchor fasteners, circlips and washers">
+                <span class="hw-item-name">Screws, Bolts &amp; Washers</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-03-nuts-assortment.jpg" alt="Flange nut, hexagonal nut, knurled nut, wing nut, square nut, thumb nut, ring nut and cap nut">
+                <span class="hw-item-name">Nuts (Hex, Flange, Wing, Square &amp; Cap Nuts)</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">GI Fittings</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">SS &amp; All Hooks</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Helmet Locks &amp; Door Locks</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
@@ -1080,7 +1171,11 @@
               <li class="hw-item"><span class="hw-item-name">Fevicol, Fevicol 203, M-Seal, Araldite, Rope Bond, Anabond, 743 Gum</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Dr. Fixit Waterproofing</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Spray Paint, Silicone &amp; WD-40</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Packing / Brown / White / Double / 3mm Tapes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-04-packing-colored-tapes.jpg" alt="Colored packing, cloth, brown, white and industrial adhesive tapes">
+                <span class="hw-item-name">Packing / Brown / White / Double / 3mm Tapes</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">Electric Tape</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
               <li class="hw-item"><span class="hw-item-name">Silicone Gun, Markers, Chalk, Pencils, Scissors, Blades &amp; Plastic Bush</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             </ul>
@@ -1098,8 +1193,16 @@
           </div>
           <div class="hw-subgroup-body">
             <ul class="hw-items">
-              <li class="hw-item"><span class="hw-item-name">Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets &amp; Aprons</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Plastic, Cotton &amp; Nylon Ropes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-05-safety-ppe-kit.jpg" alt="Safety helmet, safety goggles, reflective vests, safety boots and gloves">
+                <span class="hw-item-name">Safety Jackets, Belts, Shoes, Gloves, Goggles, Welding Helmets &amp; Aprons</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-06-yellow-nylon-rope.jpg" alt="Coiled yellow heavy-duty nylon and plastic rope">
+                <span class="hw-item-name">Plastic, Cotton &amp; Nylon Ropes</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">3mm Spacers &amp; Tags</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             </ul>
           </div>
@@ -1111,20 +1214,59 @@
             <img loading="lazy" src="https://images.unsplash.com/photo-1640306107674-23b73a335f12?auto=format&fit=crop&w=800&q=80" alt="Pipes, Drums, Cleaning Brushes & Garden Tools">
             <div class="hw-subgroup-overlay">
               <h4 class="hw-subgroup-title">🧹 Pipes, Drums, Cleaning &amp; Garden</h4>
-              <span class="hw-subgroup-badge">9 lines</span>
+              <span class="hw-subgroup-badge">12 lines</span>
             </div>
           </div>
           <div class="hw-subgroup-body">
             <ul class="hw-items">
-              <li class="hw-item"><span class="hw-item-name">Water &amp; Section Pipes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Washing Machine Inlet/Outlet &amp; Waste Pipes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Gas Pipe, Dustbins, Blue Drums &amp; Water Cans</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-08-water-section-pipe.jpg" alt="Flexible green water hose and section pipe with clamp">
+                <span class="hw-item-name">Water &amp; Section Pipes</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-09-washing-machine-hose.jpg" alt="Washing machine inlet hose pipe with blue tap adapter">
+                <span class="hw-item-name">Washing Machine Inlet/Outlet &amp; Waste Pipes</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-11-lpg-gas-pipe.jpg" alt="Heavy-duty orange LPG gas hose pipe with steel clamps">
+                <span class="hw-item-name">Gas Pipe</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-10-twin-dustbins.jpg" alt="Green and blue twin waste dustbins on steel frame">
+                <span class="hw-item-name">Dustbins (Single &amp; Twin Stand)</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-12-blue-drums.jpg" alt="Blue HDPE open-top plastic drums in multiple sizes">
+                <span class="hw-item-name">Blue Drums (All Sizes)</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-13-water-cans.jpg" alt="20 liter blue drinking water cans">
+                <span class="hw-item-name">Water Cans (20L)</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">GI Buckets &amp; Bundles</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">House Cleaning Materials</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-14-house-cleaning-tools.jpg" alt="Floor wipers, brooms, mops, scrub brushes and cobweb dusters">
+                <span class="hw-item-name">House Cleaning Materials</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">Car Cleaning, Wire &amp; Plastic Brushes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Paint Brushes &amp; Rollers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-16-paint-brushes-rollers.jpg" alt="Paint roller and 1-inch, 2-inch, 3-inch paint brushes">
+                <span class="hw-item-name">Paint Brushes &amp; Rollers</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
               <li class="hw-item"><span class="hw-item-name">Garden Tools</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-              <li class="hw-item"><span class="hw-item-name">Agriculture Insecticide Sprayers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+              <li class="hw-item">
+                <img class="hw-item-thumb" loading="lazy" src="img-15-agriculture-sprayer.jpg" alt="Red backpack knapsack agriculture insecticide sprayer">
+                <span class="hw-item-name">Agriculture Insecticide Sprayers</span>
+                <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+              </li>
             </ul>
           </div>
         </div>
@@ -1146,14 +1288,22 @@
         </div>
         <div class="hw-items-wrap">
           <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Birla &amp; Asian Paints (All Brands)</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-17-birla-asian-paints.jpg" alt="Asian Paints SmartCare Damp Proof and Birla Opus AllDry comparison">
+              <span class="hw-item-name">Birla &amp; Asian Paints (All Brands)</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
             <li class="hw-item"><span class="hw-item-name">Putty Blade, Kudpi &amp; Dhooti</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Thinner &amp; Paint Remover</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Steel &amp; Wool Rollers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Structure Roller &amp; Sponge</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Wood Polish &amp; Finishing</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Hotbond</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Tables, Stools &amp; MS Stools</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-18-ms-ss-stool.jpg" alt="Heavy-duty stainless steel and MS workshop stool">
+              <span class="hw-item-name">Tables, Stools &amp; MS Stools</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
           </ul>
         </div>
         <div class="hw-cat-foot">
@@ -1165,7 +1315,7 @@
       <!-- Category 3 -->
       <article class="hw-cat-card hw-cat-card--blue" data-category="electrical" id="cat-electrical">
         <div class="hw-cat-media">
-          <img loading="lazy" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Electrical Hardware Wires Switches Fans">
+          <img loading="lazy" src="img-19-electrical-wires-mcbs.jpg" alt="Electrical Hardware Wires Switches MCBs Fans and Testers">
           <div class="hw-cat-media-overlay">
             <span class="hw-cat-num" style="align-self:flex-start;">Category 03 · 6 Lines</span>
             <h3>3. Electrical Hardware</h3>
@@ -1174,11 +1324,31 @@
         </div>
         <div class="hw-items-wrap">
           <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Electrical Wires (All Types)</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Switches &amp; Pipes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Ceiling &amp; Exhaust Fans</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Geysers &amp; Heaters</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Tube Lights, LED Lights &amp; Bulbs</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-19-electrical-wires-mcbs.jpg" alt="Multi-color electrical wire coils, MCBs, sockets, tape and clamp meter">
+              <span class="hw-item-name">Electrical Wires (All Types)</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-20-electrical-switchboard.jpg" alt="Electrical modular switchboard with main switch and sockets">
+              <span class="hw-item-name">Switches &amp; Pipes</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-21-ceiling-fan.jpg" alt="Modern 6-blade ceiling fan with remote control">
+              <span class="hw-item-name">Ceiling &amp; Exhaust Fans</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-23-longway-geyser.jpg" alt="Longway electric storage water geyser with inlet outlet hoses">
+              <span class="hw-item-name">Geysers &amp; Heaters</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-22-led-lights-bulbs.jpg" alt="Assorted LED bulbs, ceiling downlights, tube lights and battens">
+              <span class="hw-item-name">Tube Lights, LED Lights &amp; Bulbs</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
             <li class="hw-item"><span class="hw-item-name">RO Water Tanks</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
           </ul>
         </div>
@@ -1200,9 +1370,17 @@
         </div>
         <div class="hw-items-wrap">
           <ul class="hw-items">
-            <li class="hw-item"><span class="hw-item-name">Birla Putty &amp; Birla White Cement</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-24-birla-white-cement.jpg" alt="Birla White Portland Cement 50kg bag">
+              <span class="hw-item-name">Birla Putty &amp; Birla White Cement</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
             <li class="hw-item"><span class="hw-item-name">MYK &amp; Roof Cement</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Construction Grill &amp; MS Net</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-07-green-shade-net.jpg" alt="Green construction shade net and safety mesh roll">
+              <span class="hw-item-name">Construction Grill, Green Shade Net &amp; MS Net</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
             <li class="hw-item"><span class="hw-item-name">Pillar Covering Bore</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Tarpaulin (Black &amp; Blue)</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Waterproof Covers</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
@@ -1211,7 +1389,11 @@
             <li class="hw-item"><span class="hw-item-name">Sahyadri/Sarahaga Ropes</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Fosroc Brushbond Grey Waterproofing</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Pidilite Terminator Structure Preservative</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Dr. Fixit Products</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-25-dr-fixit-roofseal.jpg" alt="Dr. Fixit Roofseal Classic waterproofing bucket">
+              <span class="hw-item-name">Dr. Fixit Products</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
           </ul>
         </div>
         <div class="hw-cat-foot">
@@ -1233,13 +1415,21 @@
         <div class="hw-items-wrap">
           <ul class="hw-items">
             <li class="hw-item"><span class="hw-item-name">PVC Sheets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Polycarbonate &amp; Clear Sheets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-26-polycarbonate-diamond-sheets.jpg" alt="Colored embossed polycarbonate, acrylic and diamond roofing sheets">
+              <span class="hw-item-name">Polycarbonate &amp; Clear Sheets</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
             <li class="hw-item"><span class="hw-item-name">Acrylic &amp; Diamond Sheets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Color Coated Sheets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">GI &amp; MS Sheets</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Tar Sheets &amp; Grass Mats</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
             <li class="hw-item"><span class="hw-item-name">Mosquito Net</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
-            <li class="hw-item"><span class="hw-item-name">Pigeon Net &amp; Safety Net</span><button type="button" class="hw-add-btn" aria-label="Add to quote">+</button></li>
+            <li class="hw-item">
+              <img class="hw-item-thumb" loading="lazy" src="img-27-pigeon-safety-net.jpg" alt="Green heavy-duty pigeon anti-bird and balcony safety net roll">
+              <span class="hw-item-name">Pigeon Net &amp; Safety Net</span>
+              <button type="button" class="hw-add-btn" aria-label="Add to quote">+</button>
+            </li>
           </ul>
         </div>
         <div class="hw-cat-foot">
@@ -1349,6 +1539,23 @@
   </div>
 </main>
 
+<!-- Product Image Zoom Lightbox Modal -->
+<div class="hw-img-modal" id="hwImgModal" aria-hidden="true" role="dialog" aria-label="Product Photo Preview">
+  <div class="hw-img-modal-card">
+    <div class="hw-img-modal-top">
+      <h4 id="hwImgModalTitle">Product Preview</h4>
+      <button type="button" class="hw-drawer-close" id="hwImgModalClose" aria-label="Close Preview">&times;</button>
+    </div>
+    <div class="hw-img-modal-body">
+      <img id="hwImgModalPic" src="" alt="">
+    </div>
+    <div class="hw-img-modal-foot">
+      <span style="font-size:0.82rem; color:#475569;">Available at our Peenya counter</span>
+      <button type="button" class="hw-wa-btn" id="hwImgModalAddBtn">+ Add to Quote List</button>
+    </div>
+  </div>
+</div>
+
 <!-- Slide-Over Quote Drawer -->
 <div class="hw-drawer-backdrop" id="hwDrawerBackdrop" aria-hidden="true">
   <aside class="hw-drawer" role="dialog" aria-label="Your WhatsApp Quote List">
@@ -1437,6 +1644,14 @@
     const clearQuoteBtn = document.getElementById('hwClearQuote');
     const sendQuoteBtn = document.getElementById('hwSendQuoteBtn');
 
+    // Lightbox Modal
+    const imgModal = document.getElementById('hwImgModal');
+    const imgModalTitle = document.getElementById('hwImgModalTitle');
+    const imgModalPic = document.getElementById('hwImgModalPic');
+    const imgModalClose = document.getElementById('hwImgModalClose');
+    const imgModalAddBtn = document.getElementById('hwImgModalAddBtn');
+    let modalRawName = '';
+
     // Lead Funnel
     const buyerBtns = document.querySelectorAll('.hw-buyer-opt');
     const funnelCatBtns = document.querySelectorAll('.hw-cat-check');
@@ -1517,9 +1732,9 @@
       if (query) {
         statusText.innerHTML = `Found <strong>${visibleItemsTotal}</strong> matching line(s) across <strong>${visibleCategories}</strong> category(ies) for "<strong>${escapeHtml(query)}</strong>"`;
       } else if (activeCat !== 'all') {
-        statusText.innerHTML = `Showing <strong>${visibleItemsTotal}</strong> product lines · Click <strong>+</strong> to add items`;
+        statusText.innerHTML = `Showing <strong>${visibleItemsTotal}</strong> product lines · Click any photo to zoom or <strong>+</strong> to add items`;
       } else {
-        statusText.innerHTML = `Showing all 5 categories (67 product lines) · Click <strong>+</strong> to add items to your quote`;
+        statusText.innerHTML = `Showing all 5 categories (71 product lines) · Click any photo to zoom or <strong>+</strong> to add items to your quote`;
       }
     }
 
@@ -1597,6 +1812,12 @@
       funnelPreview.textContent = buildFunnelMessage();
     }
 
+    function syncModalAddBtn() {
+      if (!modalRawName) return;
+      const inList = selectedItems.has(modalRawName);
+      imgModalAddBtn.textContent = inList ? '✓ Added to Quote List' : '+ Add to Quote List';
+    }
+
     function updateQuoteUI() {
       quoteCountEl.textContent = selectedItems.size;
 
@@ -1631,6 +1852,7 @@
       if (note) msg += `\n\nNotes: ${note}`;
       sendQuoteBtn.href = `https://wa.me/918095186229?text=${encodeURIComponent(msg)}`;
 
+      syncModalAddBtn();
       updateFunnelUI();
     }
 
@@ -1640,6 +1862,40 @@
         selectedItems.has(raw) ? selectedItems.delete(raw) : selectedItems.add(raw);
         updateQuoteUI();
       });
+    });
+
+    // Thumbnail Click -> Zoom Modal
+    document.querySelectorAll('.hw-item-thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const item = thumb.closest('.hw-item');
+        modalRawName = item.dataset.rawName;
+        imgModalTitle.textContent = modalRawName;
+        imgModalPic.src = thumb.src;
+        imgModalPic.alt = thumb.alt;
+        syncModalAddBtn();
+        imgModal.classList.add('open');
+        imgModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeImgModal() {
+      imgModal.classList.remove('open');
+      imgModal.setAttribute('aria-hidden', 'true');
+    }
+
+    imgModalClose.addEventListener('click', closeImgModal);
+    imgModal.addEventListener('click', (e) => { if (e.target === imgModal) closeImgModal(); });
+    imgModalAddBtn.addEventListener('click', () => {
+      if (!modalRawName) return;
+      selectedItems.has(modalRawName) ? selectedItems.delete(modalRawName) : selectedItems.add(modalRawName);
+      updateQuoteUI();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeImgModal();
+        closeDrawer();
+      }
     });
 
     openDrawerBtn.addEventListener('click', () => {
