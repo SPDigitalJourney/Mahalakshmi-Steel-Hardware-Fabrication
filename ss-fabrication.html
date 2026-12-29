@@ -3,10 +3,590 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SS Fabrication, Railings, Gates & Industrial Metals | Mahalakshmi Steel Hardware Bengaluru</title>
+  <title>SS Fabrication, Railings, Gates &amp; Industrial Metals | Mahalakshmi Steel Hardware Bengaluru</title>
   <meta name="description" content="Custom stainless steel railings, glass railings, wooden railings, main gates, safety grills, kitchen baskets, hospital cots, food trucks & Jindal AISI 202-316L stockist in Peenya, Bengaluru.">
   <link rel="canonical" href="https://mahalakshmisteelhardware.com/ss-fabrication.html">
   <link rel="stylesheet" href="style.css?v=2">
+
+  <style>
+    /* Scoped Styles for ss-fabrication.html — 100% compatible with style.css?v=2 */
+    .ss-page {
+      --ss-dark: #0b1324;
+      --ss-slate: #1e293b;
+      --ss-muted: #475569;
+      --ss-border: #e2e8f0;
+      --ss-bg: #f1f5f9;
+      --ss-white: #ffffff;
+      --ss-gold: #d97706;
+      --ss-gold-soft: #fef3c7;
+      --ss-red: #dc2626;
+      --ss-red-soft: #fee2e2;
+      --ss-blue: #1d4ed8;
+      --ss-blue-soft: #dbeafe;
+      --ss-green: #16a34a;
+      --ss-green-dark: #15803d;
+      --ss-radius: 14px;
+      --ss-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+      background: var(--ss-bg);
+      color: var(--ss-dark);
+      padding-bottom: 56px;
+    }
+
+    .ss-wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
+
+    /* Mobile Nav Toggle */
+    .ss-nav-toggle {
+      display: none;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .ss-nav-toggle { display: inline-block; }
+      header nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 10px; }
+      header nav.ss-nav-open { display: flex !important; }
+    }
+
+    /* Hero */
+    .ss-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.22), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(29, 78, 216, 0.22), transparent 40%),
+        linear-gradient(135deg, #0b1324 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 38px 0 42px;
+      border-bottom: 4px solid var(--ss-gold);
+    }
+
+    .ss-breadcrumb { font-size: 0.84rem; color: #94a3b8; margin-bottom: 12px; }
+    .ss-breadcrumb a { color: #cbd5e1; text-decoration: none; }
+    .ss-breadcrumb a:hover { color: #fbbf24; }
+
+    .ss-hero-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .ss-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .ss-hero h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .ss-hero-sub {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin: 0 0 18px;
+      max-width: 650px;
+    }
+
+    .ss-grades-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .ss-grades-label { font-size: 0.78rem; color: #94a3b8; font-weight: 700; margin-right: 4px; }
+    .ss-grade-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fde68a;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Search & Workshop Preview */
+    .ss-search-panel {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: var(--ss-radius);
+      padding: 18px;
+    }
+    .ss-search-panel label { display: block; font-size: 0.86rem; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+    .ss-search-box { position: relative; display: flex; align-items: center; }
+    .ss-search-box input {
+      width: 100%;
+      padding: 11px 40px 11px 13px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: #ffffff;
+      color: var(--ss-dark);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .ss-search-box input:focus { border-color: #f59e0b; }
+    .ss-search-clear {
+      position: absolute;
+      right: 10px;
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .ss-search-clear.visible { display: flex; }
+
+    .ss-quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+    .ss-quick-tags span { font-size: 0.76rem; color: #94a3b8; }
+    .ss-qtag {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .ss-qtag:hover { background: var(--ss-gold); border-color: var(--ss-gold); color: #ffffff; }
+
+    .ss-workshop-mini {
+      margin-top: 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      height: 115px;
+    }
+    .ss-workshop-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ss-workshop-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(11, 19, 36, 0.82);
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Sticky Toolbar */
+    .ss-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ss-border);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      padding: 11px 0;
+    }
+    .ss-toolbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ss-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; flex: 1; }
+    .ss-pill {
+      white-space: nowrap;
+      border: 1px solid var(--ss-border);
+      background: var(--ss-bg);
+      color: var(--ss-slate);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ss-pill.active { background: var(--ss-dark); color: #ffffff; border-color: var(--ss-dark); }
+
+    .ss-toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .ss-funnel-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ss-gold);
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ss-quote-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ss-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ss-quote-badge {
+      background: #ffffff;
+      color: var(--ss-green-dark);
+      border-radius: 999px;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .ss-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 16px;
+      font-size: 0.88rem;
+      color: var(--ss-muted);
+    }
+
+    /* 3-Column Card Grid (12 Cards = 4 clean rows of 3!) */
+    .ss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .ss-card {
+      background: var(--ss-white);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius);
+      box-shadow: var(--ss-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease;
+    }
+    .ss-card:hover { transform: translateY(-2px); }
+    .ss-card.is-hidden { display: none !important; }
+    .ss-card.is-selected { box-shadow: 0 0 0 2px var(--ss-green), var(--ss-shadow); }
+    .ss-card--blue { border-top: 5px solid var(--ss-blue); }
+    .ss-card--red { border-top: 5px solid var(--ss-red); }
+    .ss-card--gold { border-top: 5px solid var(--ss-gold); }
+
+    /* Single & Multi-Photo Studio Media Frames */
+    .ss-media-single {
+      height: 205px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--ss-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .ss-media-single img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .ss-media-cover {
+      height: 205px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--ss-border);
+      background: var(--ss-dark);
+    }
+    .ss-media-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ss-media-multi {
+      height: 205px;
+      display: grid;
+      gap: 6px;
+      padding: 8px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--ss-border);
+    }
+    .ss-media-multi--2 { grid-template-columns: 1fr 1fr; }
+    .ss-media-multi--3 { grid-template-columns: repeat(3, 1fr); }
+    .ss-media-multi--4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+    .ss-mini-tile {
+      background: #ffffff;
+      border: 1px solid var(--ss-border);
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      height: 100%;
+    }
+    .ss-mini-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ss-card-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; }
+
+    .ss-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ss-blue-soft);
+      color: var(--ss-blue);
+      margin-bottom: 8px;
+    }
+    .ss-card--red .ss-badge { background: var(--ss-red-soft); color: #991b1b; }
+    .ss-card--gold .ss-badge { background: var(--ss-gold-soft); color: #92400e; }
+
+    .ss-card-body h3 { margin: 0 0 8px; font-size: 1.14rem; color: var(--ss-dark); line-height: 1.3; }
+    .ss-card-body p { margin: 0; font-size: 0.88rem; color: var(--ss-muted); line-height: 1.55; }
+
+    .ss-card-foot {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--ss-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ss-add-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ss-slate);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ss-card.is-selected .ss-add-btn {
+      background: var(--ss-green);
+      border-color: var(--ss-green);
+      color: #ffffff;
+    }
+
+    .ss-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--ss-green);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .ss-wa-btn:hover { background: var(--ss-green-dark); }
+
+    .ss-empty {
+      display: none;
+      text-align: center;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--ss-radius);
+      padding: 36px 20px;
+      margin: 20px 0;
+    }
+    .ss-empty.visible { display: block; }
+
+    /* Jindal Grades Certification Strip */
+    .ss-grades-banner {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--ss-border);
+      border-left: 6px solid var(--ss-blue);
+      border-radius: var(--ss-radius);
+      padding: 22px 24px;
+      box-shadow: var(--ss-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ss-grades-banner h3 { margin: 0 0 6px; font-size: 1.2rem; }
+    .ss-grades-banner p { margin: 0; font-size: 0.9rem; color: var(--ss-muted); max-width: 680px; }
+    .ss-grade-pills-dark { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ss-grade-dark {
+      background: var(--ss-dark);
+      color: #fde68a;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Lead Funnel */
+    .ss-funnel {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid var(--ss-border);
+      border-top: 6px solid var(--ss-gold);
+      border-radius: var(--ss-radius);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+    .ss-funnel-head {
+      background: linear-gradient(135deg, #0b1324 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+    }
+    .ss-funnel-head h3 { margin: 0 0 6px; font-size: 1.32rem; color: #ffffff; }
+    .ss-funnel-head p { margin: 0; color: #cbd5e1; font-size: 0.9rem; }
+    .ss-funnel-body {
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .ss-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ss-field { margin-bottom: 12px; }
+    .ss-field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ss-slate); margin-bottom: 5px; }
+    .ss-field input, .ss-field select, .ss-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .ss-funnel-summary {
+      background: var(--ss-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .ss-funnel-summary h4 { margin: 0 0 10px; color: #fbbf24; font-size: 1.04rem; }
+    .ss-preview {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+      margin-bottom: 14px;
+      min-height: 104px;
+    }
+    .ss-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ss-dark) !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 9px;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 10px;
+    }
+
+    /* Quote Drawer */
+    .ss-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 999;
+      display: none;
+      justify-content: flex-end;
+    }
+    .ss-drawer-backdrop.open { display: flex; }
+    .ss-drawer { width: 100%; max-width: 420px; background: #ffffff; height: 100%; display: flex; flex-direction: column; }
+    .ss-drawer-head {
+      padding: 18px 20px;
+      background: var(--ss-dark);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ss-drawer-head h3 { margin: 0; font-size: 1.05rem; color: #ffffff; }
+    .ss-drawer-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .ss-drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .ss-drawer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ss-drawer-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--ss-border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .ss-drawer-foot {
+      padding: 16px 20px;
+      border-top: 1px solid var(--ss-border);
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 1020px) {
+      .ss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ss-hero-grid, .ss-funnel-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ss-hero { padding: 26px 0 30px; }
+      .ss-grid, .ss-field-row { grid-template-columns: 1fr; }
+      .ss-funnel-jump { display: none; }
+      .ss-funnel-body, .ss-funnel-head { padding: 16px; }
+    }
+  </style>
 </head>
 <body>
 
@@ -24,9 +604,10 @@
   <div class="nav-wrap">
     <a href="index.html" class="brand">
       <img src="logo.png" alt="Mahalakshmi Logo">
-      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware & Fabrication</span></div>
+      <div class="brand-text"><h1>Mahalakshmi</h1><span>Steel Hardware &amp; Fabrication</span></div>
     </a>
-    <nav>
+    <button type="button" class="ss-nav-toggle" id="ssNavToggle" aria-expanded="false">☰ Menu</button>
+    <nav id="ssMainNav">
       <a href="index.html">Home</a>
       <a href="hardware.html">Hardware</a>
       <a href="plumbing.html">Plumbing</a>
@@ -41,143 +622,409 @@
   </div>
 </header>
 
-<section>
-  <div class="container">
-    <div class="sec-title">
-      <h2>Stainless Steel Railings, Designer Gates, Spigots & Industrial Metals</h2>
-      <p>Stockist, Supplier & Custom Fabricator serving Bengaluru & all over Karnataka.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
+<main class="ss-page">
+  <!-- Hero -->
+  <section class="ss-hero">
+    <div class="ss-wrap">
+      <div class="ss-breadcrumb"><a href="index.html">Home</a> &rsaquo; SS Fabrication, Railings, Gates &amp; Industrial Metals</div>
+      <div class="ss-hero-grid">
         <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1535813547-99c456a41d4a?auto=format&fit=crop&w=600&q=80" alt="Jindal SS Sheets Rods and Plates Stockist Peenya">
-          <h3>SS Sheet & Rod (Jindal Stockist)</h3>
-          <p>Ready stock of Jindal stainless steel sheets, plates, bright bars, round/square rods, patti circles, wires & angles.</p>
+          <span class="ss-kicker">🔥 Stockist, Supplier &amp; Custom Fabricator — Karnataka</span>
+          <h2>Stainless Steel Railings, Designer Gates, Spigots &amp; Industrial Metals</h2>
+          <p class="ss-hero-sub">
+            Certified Jindal stainless steel stockist and custom fabrication workshop in Peenya, Bengaluru—serving homes, apartments, hotels, hospitals &amp; industrial plants across Karnataka.
+          </p>
+          <div class="ss-grades-row">
+            <span class="ss-grades-label">Jindal Grades:</span>
+            <span class="ss-grade-chip">AISI 202</span>
+            <span class="ss-grade-chip">AISI 304</span>
+            <span class="ss-grade-chip">AISI 304L</span>
+            <span class="ss-grade-chip">AISI 309</span>
+            <span class="ss-grade-chip">AISI 310</span>
+            <span class="ss-grade-chip">AISI 316</span>
+            <span class="ss-grade-chip">AISI 316L</span>
+          </div>
         </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Sheet%20%26%20Rod" target="_blank" rel="noopener">Get Quote</a>
-      </div>
 
-      <div class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80" alt="Ferrous and Non-Ferrous Metals Supplier Bengaluru">
-          <h3>Ferrous & Non-Ferrous Metals</h3>
-          <p>Complete supply of ferrous & non-ferrous metals, industrial raw materials, forged flanges, and structural steel.</p>
+        <div class="ss-search-panel">
+          <label for="ssSearch">🔍 Search Fabrication &amp; Metal Products</label>
+          <div class="ss-search-box">
+            <input type="search" id="ssSearch" placeholder="Try: Glass Railing, Main Gate, Spigot, Hospital Cot, Food Truck..." autocomplete="off">
+            <button type="button" class="ss-search-clear" id="ssClear" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="ss-quick-tags">
+            <span>Popular:</span>
+            <button type="button" class="ss-qtag" data-query="Railing">Railings</button>
+            <button type="button" class="ss-qtag" data-query="Gate">Main Gate</button>
+            <button type="button" class="ss-qtag" data-query="Jindal">Jindal Stock</button>
+            <button type="button" class="ss-qtag" data-query="Kitchen">Kitchen &amp; Sinks</button>
+            <button type="button" class="ss-qtag" data-query="Food Truck">Food Truck</button>
+          </div>
+          <div class="ss-workshop-mini">
+            <img loading="lazy" src="ss-factory-workshop.jpg" alt="CNC Laser Cutting Bending and Industrial Metal Fabrication Workshop">
+            <div class="ss-workshop-cap">⚙ Custom Laser Cutting, Bending &amp; TIG Fabrication</div>
+          </div>
         </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Ferrous%20%26%20Non-Ferrous%20Metals" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="SS Spigots Glass Brackets and Railing Hardware">
-          <h3>Spigot / Glass Bracket</h3>
-          <p>Heavy-duty AISI 304/316 stainless steel floor spigots, glass brackets, and connectors for frameless glass balustrades.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Spigot%20%26%20Glass%20Brackets" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Designer SS Main Pillars for Staircase and Balcony">
-          <h3>Pillar / Main Pillar</h3>
-          <p>Designer stainless steel, PVD gold/black, acrylic, and wood-inlay main pillars for grand staircases and balconies.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Main%20Pillars" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="SS Glass and Plain Railings Bengaluru">
-          <h3>SS Glass & Plain Railings</h3>
-          <p>10mm–12mm toughened clear/etched glass railings and multi-bar horizontal plain SS railings for homes & commercial sites.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Glass%20%26%20Plain%20Railings" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=600&q=80" alt="SS Hand Wooden UPVC and Brass Railings">
-          <h3>SS Hand, Wooden, UPVC & Brass Railings</h3>
-          <p>Mirror/matte Jindal handrails, seasoned teak-finish wooden railings, UPVC railings, and luxury brass railings.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Hand%20%2F%20Wooden%20%2F%20Brass%20Railings" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=600&q=80" alt="Custom SS Wooden Main Gates Peenya">
-          <h3>Main Gate (Wooden / Steel)</h3>
-          <p>Custom sliding and double-swing compound gates crafted in stainless steel, teak wood slats, and laser-cut floral panels.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Main%20Gate" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="SS Safety Grills and Decorative Safety Doors">
-          <h3>Safety Grills & Safety Doors</h3>
-          <p>High-strength arched, horizontal, vertical & stud-accented window security grills and heavy-gauge decorative safety doors.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20Safety%20Grills%20%26%20Doors" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80" alt="SS Pipes Fittings Forged Flanges and Window Rods">
-          <h3>SS Pipe, Fittings & Window Rods</h3>
-          <p>Seamless & welded SS pipes, elbows, tees, forged flanges, end caps, window rods, and custom-length curtain rods.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Pipe%20%26%20Fittings" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80" alt="SS Kitchen Baskets 304 SUS Sinks and Canteen Basins">
-          <h3>Kitchen Baskets, Sinks & Canteen Basins</h3>
-          <p>Rust-proof modular kitchen baskets, 304 SUS 39-inch free-standing single bowl sink with workstation & school canteen silver wash basins.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Kitchen%20Sinks%20%26%20Baskets" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card red-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="SS Hotel Restaurant Furniture PG Hospital Cots">
-          <h3>SS Furniture, PG/Hospital Cots & Helmet Stands</h3>
-          <p>Heavy-duty SS furniture for hotels, restaurants & industries, PG/hospital cots, and custom SS helmet stands.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Furniture%20%26%20Cots" target="_blank" rel="noopener">Get Quote</a>
-      </div>
-
-      <div class="card gold-top">
-        <div>
-          <img class="card-img" src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=600&q=80" alt="SS Food Trucks Car Bumpers Name Plates HPL Sheets">
-          <h3>SS Food Trucks, Car Bumpers, Name Plates & HPL</h3>
-          <p>Custom SS food trucks, SS car bumpers, laser-etched house/office name plates, and architectural HPL laminate sheets.</p>
-        </div>
-        <a class="wa-link" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Food%20Truck%20%2F%20Name%20Plates%20%2F%20HPL" target="_blank" rel="noopener">Get Quote</a>
       </div>
     </div>
+  </section>
 
-    <div class="sec-title" style="margin-top:44px;">
-      <h2>Available Stainless Steel Grades (Jindal Material)</h2>
-      <p>Certified quality available in full sheets, cut-to-size plates, pipes, rods, patti circles, wires, angles, forged flanges & pipe fittings.</p>
-      <div class="grades">
-        <span class="grade-pill">AISI 202</span>
-        <span class="grade-pill">AISI 304</span>
-        <span class="grade-pill">AISI 304L</span>
-        <span class="grade-pill">AISI 309</span>
-        <span class="grade-pill">AISI 310</span>
-        <span class="grade-pill">AISI 316</span>
-        <span class="grade-pill">AISI 316L</span>
+  <!-- Sticky Toolbar -->
+  <div class="ss-toolbar">
+    <div class="ss-wrap ss-toolbar-inner">
+      <div class="ss-pills" role="tablist">
+        <button type="button" class="ss-pill active" data-cat="all">All Products (12)</button>
+        <button type="button" class="ss-pill" data-cat="metals">Raw Metals &amp; Pipes</button>
+        <button type="button" class="ss-pill" data-cat="railings">Railings, Pillars &amp; Spigots</button>
+        <button type="button" class="ss-pill" data-cat="gates">Main Gates &amp; Safety Doors</button>
+        <button type="button" class="ss-pill" data-cat="furniture">Kitchen, Furniture &amp; Cots</button>
+        <button type="button" class="ss-pill" data-cat="custom">Food Trucks, Bumpers &amp; HPL</button>
+      </div>
+      <div class="ss-toolbar-actions">
+        <a href="#ssFunnel" class="ss-funnel-jump">⚡ Fabrication Quote</a>
+        <button type="button" class="ss-quote-trigger" id="ssOpenDrawer">
+          📝 Quote List <span class="ss-quote-badge" id="ssQuoteCount">0</span>
+        </button>
       </div>
     </div>
   </div>
-</section>
+
+  <!-- Main 12-Card Showcase Grid -->
+  <div class="ss-wrap">
+    <div class="ss-status">
+      <span id="ssStatus">Showing all 12 SS Fabrication &amp; Metal Supply lines · Click <strong>+ Add to Quote</strong> on any card</span>
+      <button type="button" id="ssReset" style="display:none; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; cursor:pointer; font-size:0.82rem;">Reset Filters</button>
+    </div>
+
+    <div class="ss-empty" id="ssEmpty">
+      <h3>No matching fabrication service found</h3>
+      <p>Send us a sketch, photo, or site drawing on WhatsApp — our workshop fabricates custom SS &amp; MS jobs to specification.</p>
+      <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Hi%2C%20I%20have%20a%20custom%20SS%20fabrication%20requirement." target="_blank" rel="noopener">📲 Send Drawing on WhatsApp</a>
+    </div>
+
+    <div class="ss-grid">
+      <!-- 1. SS Sheet & Rod (Jindal Stockist) -->
+      <article class="ss-card ss-card--blue" data-cat="metals" data-name="SS Sheet & Rod (Jindal Stockist)">
+        <div class="ss-media-single">
+          <img loading="lazy" src="ss-sheet-rod.jpg" alt="Jindal SS Pipes Round Rods and Flat Patti Bars">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Jindal Raw Stock</span>
+          <h3>SS Sheet &amp; Rod (Jindal Stockist)</h3>
+          <p>Ready stock of Jindal stainless steel sheets, plates, bright bars, round/square rods, patti circles, wires &amp; angles.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Sheet%20%26%20Rod" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 2. Ferrous & Non-Ferrous Metals -->
+      <article class="ss-card ss-card--red" data-cat="metals" data-name="Ferrous & Non-Ferrous Metals">
+        <div class="ss-media-single" style="background:#f3f4f6;">
+          <img loading="lazy" src="ferrous-nonferrous-metals.jpg" alt="Ferrous and Non-Ferrous Steel Pipes Square Tubes Angles and Hex Bars">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Industrial Raw Material</span>
+          <h3>Ferrous &amp; Non-Ferrous Metals</h3>
+          <p>Complete supply of ferrous &amp; non-ferrous metals, industrial raw materials, forged flanges, and structural steel.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Ferrous%20%26%20Non-Ferrous%20Metals" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 3. Spigot / Glass Bracket -->
+      <article class="ss-card ss-card--gold" data-cat="railings" data-name="Spigot / Glass Bracket">
+        <div class="ss-media-multi ss-media-multi--2">
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-spigots-tubes.jpg" alt="SS Square and Round Tubes with Glass Railing Connectors">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-fittings-brackets.jpg" alt="SS Flanges Elbows Tees and Glass Brackets">
+          </div>
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Railing Hardware</span>
+          <h3>Spigot / Glass Bracket</h3>
+          <p>Heavy-duty AISI 304/316 stainless steel floor spigots, glass brackets, and connectors for frameless glass balustrades.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Spigot%20%26%20Glass%20Brackets" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 4. Pillar / Main Pillar -->
+      <article class="ss-card ss-card--blue" data-cat="railings" data-name="Pillar / Main Pillar">
+        <div class="ss-media-cover">
+          <img loading="lazy" src="ss-main-pillar.jpg" alt="Designer Brass and Gold Inlay Staircase Main Pillar">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Staircase &amp; Balcony</span>
+          <h3>Pillar / Main Pillar</h3>
+          <p>Designer stainless steel, PVD gold/black, acrylic, and wood-inlay main pillars for grand staircases and balconies.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Main%20Pillars" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 5. SS Glass & Plain Railings -->
+      <article class="ss-card ss-card--red" data-cat="railings" data-name="SS Glass & Plain Railings">
+        <div class="ss-media-cover">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1547967339-46387816445f?auto=format&fit=crop&w=800&q=80" alt="SS Glass and Plain Horizontal Railings Bengaluru">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Custom Railings</span>
+          <h3>SS Glass &amp; Plain Railings</h3>
+          <p>10mm–12mm toughened clear/etched glass railings and multi-bar horizontal plain SS railings for homes &amp; commercial sites.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Glass%20%26%20Plain%20Railings" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 6. SS Hand, Wooden, UPVC & Brass Railings -->
+      <article class="ss-card ss-card--gold" data-cat="railings" data-name="SS Hand, Wooden, UPVC & Brass Railings">
+        <div class="ss-media-cover">
+          <img loading="lazy" src="ss-brass-handrail.jpg" alt="Fluted Brass and SS Wall Handrails on Staircase">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Handrails &amp; Luxury Finish</span>
+          <h3>SS Hand, Wooden, UPVC &amp; Brass Railings</h3>
+          <p>Mirror/matte Jindal handrails, seasoned teak-finish wooden railings, UPVC railings, and luxury brass railings.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Hand%20%2F%20Wooden%20%2F%20Brass%20Railings" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 7. Main Gate (Wooden / Steel) -->
+      <article class="ss-card ss-card--blue" data-cat="gates" data-name="Main Gate (Wooden / Steel)">
+        <div class="ss-media-cover">
+          <img loading="lazy" src="ss-wood-gate.jpg" alt="Custom Stainless Steel and Wooden Slat Main Compound Gate">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Compound &amp; Entrance</span>
+          <h3>Main Gate (Wooden / Steel)</h3>
+          <p>Custom sliding and double-swing compound gates crafted in stainless steel, teak wood slats, and laser-cut floral panels.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Main%20Gate" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 8. Safety Grills & Safety Doors -->
+      <article class="ss-card ss-card--red" data-cat="gates" data-name="Safety Grills & Safety Doors">
+        <div class="ss-media-cover">
+          <img loading="lazy" src="ss-safety-door.jpg" alt="Heavy-Gauge Safety Grill Door and Decorative Security Grills">
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Home &amp; Site Security</span>
+          <h3>Safety Grills &amp; Safety Doors</h3>
+          <p>High-strength arched, horizontal, vertical &amp; stud-accented window security grills and heavy-gauge decorative safety doors.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20Safety%20Grills%20%26%20Doors" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 9. SS Pipe, Fittings & Window Rods -->
+      <article class="ss-card ss-card--gold" data-cat="metals" data-name="SS Pipe, Fittings & Window Rods">
+        <div class="ss-media-multi ss-media-multi--2">
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-pipes-stack.jpg" alt="Polished Seamless and Welded Stainless Steel Round Pipes">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-window-rods.jpg" alt="SS Window Curtain Rods and Decorative Finials">
+          </div>
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Pipes &amp; Rods</span>
+          <h3>SS Pipe, Fittings &amp; Window Rods</h3>
+          <p>Seamless &amp; welded SS pipes, elbows, tees, forged flanges, end caps, window rods, and custom-length curtain rods.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Pipe%20%26%20Fittings" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 10. Kitchen Baskets, Sinks & Canteen Basins -->
+      <article class="ss-card ss-card--blue" data-cat="furniture" data-name="Kitchen Baskets, Sinks & Canteen Basins">
+        <div class="ss-media-multi ss-media-multi--3">
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-kitchen-basket.jpg" alt="Modular SS Kitchen Baskets">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-single-bowl-sink.jpg" alt="304 SUS Free-Standing Single Bowl Sink">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-canteen-basin.jpg" alt="School Canteen Multi-Tap SS Wash Basin">
+          </div>
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Kitchen &amp; Canteen</span>
+          <h3>Kitchen Baskets, Sinks &amp; Canteen Basins</h3>
+          <p>Rust-proof modular kitchen baskets, 304 SUS free-standing single bowl sink with workstation &amp; school canteen silver wash basins.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Kitchen%20Sinks%20%26%20Baskets" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 11. SS Furniture, PG/Hospital Cots & Helmet Stands -->
+      <article class="ss-card ss-card--red" data-cat="furniture" data-name="SS Furniture, PG/Hospital Cots & Helmet Stands">
+        <div class="ss-media-multi ss-media-multi--3">
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-hotel-furniture.jpg" alt="Commercial SS Hotel Cabinets Tables and Trolleys">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-hospital-cot.jpg" alt="SS PG and Hospital Cots">
+          </div>
+          <div class="ss-mini-tile">
+            <img loading="lazy" src="ss-helmet-stand.jpg" alt="Custom SS Helmet Display Stand">
+          </div>
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Commercial &amp; Utility</span>
+          <h3>SS Furniture, PG/Hospital Cots &amp; Helmet Stands</h3>
+          <p>Heavy-duty SS furniture for hotels, restaurants &amp; industries, PG/hospital cots, and custom SS helmet stands.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Furniture%20%26%20Cots" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+
+      <!-- 12. SS Food Trucks, Car Bumpers, Name Plates & HPL -->
+      <article class="ss-card ss-card--gold" data-cat="custom" data-name="SS Food Trucks, Car Bumpers, Name Plates & HPL">
+        <div class="ss-media-multi ss-media-multi--4">
+          <div class="ss-mini-tile"><img loading="lazy" src="ss-food-truck.jpg" alt="Custom SS Food Truck Body Fabrication"></div>
+          <div class="ss-mini-tile"><img loading="lazy" src="ss-car-bumper.jpg" alt="Stainless Steel Car Bumper Guard"></div>
+          <div class="ss-mini-tile"><img loading="lazy" src="ss-name-plate.jpg" alt="Custom House and Office Name Plates"></div>
+          <div class="ss-mini-tile"><img loading="lazy" src="hpl-sheets.jpg" alt="Architectural HPL Laminate Sheets"></div>
+        </div>
+        <div class="ss-card-body">
+          <span class="ss-badge">Specialty Fabrication</span>
+          <h3>SS Food Trucks, Car Bumpers, Name Plates &amp; HPL</h3>
+          <p>Custom SS food trucks, SS car bumpers, laser-etched house/office name plates, and architectural HPL laminate sheets.</p>
+        </div>
+        <div class="ss-card-foot">
+          <button type="button" class="ss-add-btn">+ Add to Quote</button>
+          <a class="ss-wa-btn" href="https://wa.me/918095186229?text=Quote%20for%20SS%20Food%20Truck%20%2F%20Name%20Plates%20%2F%20HPL" target="_blank" rel="noopener">Get Quote</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Jindal Stainless Steel Grades Banner -->
+    <section class="ss-grades-banner">
+      <div>
+        <h3>Available Stainless Steel Grades (Jindal Material)</h3>
+        <p>Certified quality available in full sheets, cut-to-size plates, pipes, rods, patti circles, wires, angles, forged flanges &amp; pipe fittings.</p>
+      </div>
+      <div class="ss-grade-pills-dark">
+        <span class="ss-grade-dark">AISI 202</span>
+        <span class="ss-grade-dark">AISI 304</span>
+        <span class="ss-grade-dark">AISI 304L</span>
+        <span class="ss-grade-dark">AISI 309</span>
+        <span class="ss-grade-dark">AISI 310</span>
+        <span class="ss-grade-dark">AISI 316</span>
+        <span class="ss-grade-dark">AISI 316L</span>
+      </div>
+    </section>
+
+    <!-- Custom SS Fabrication Lead Funnel -->
+    <section class="ss-funnel" id="ssFunnel">
+      <div class="ss-funnel-head">
+        <h3>⚡ Custom SS Fabrication &amp; Metal Supply Quote Funnel</h3>
+        <p>Select items above with <strong>+ Add to Quote</strong> or choose your Jindal SS grade &amp; measurements for fast Bengaluru pricing.</p>
+      </div>
+      <form class="ss-funnel-body" id="ssFunnelForm">
+        <div>
+          <div class="ss-field-row">
+            <div class="ss-field">
+              <label for="sfName">Your Name / Company *</label>
+              <input type="text" id="sfName" placeholder="e.g., Vinay / Builders & Developers" required>
+            </div>
+            <div class="ss-field">
+              <label for="sfPhone">Mobile / WhatsApp Number *</label>
+              <input type="tel" id="sfPhone" placeholder="10-digit mobile number" required>
+            </div>
+          </div>
+          <div class="ss-field-row">
+            <div class="ss-field">
+              <label for="sfGrade">Preferred Jindal SS Grade</label>
+              <select id="sfGrade">
+                <option value="AISI 304 (Outdoor / Kitchen Standard)">AISI 304 (Outdoor / Kitchen)</option>
+                <option value="AISI 202 (Indoor / Budget)">AISI 202 (Indoor / Budget)</option>
+                <option value="AISI 304L">AISI 304L</option>
+                <option value="AISI 316 / 316L (Marine / Chemical)">AISI 316 / 316L (Marine / Chemical)</option>
+                <option value="AISI 309 / 310 (High Temp Industrial)">AISI 309 / 310 (High Temp)</option>
+                <option value="MS / Ferrous / Non-Ferrous">MS / Ferrous / Non-Ferrous</option>
+              </select>
+            </div>
+            <div class="ss-field">
+              <label for="sfFinish">Finish / Material Type</label>
+              <select id="sfFinish">
+                <option value="Mirror / Glossy Finish">Mirror / Glossy Finish</option>
+                <option value="Matte / Brushed Satin">Matte / Brushed Satin</option>
+                <option value="PVD Gold / Black / Brass">PVD Gold / Black / Brass</option>
+                <option value="Wood Inlay / Glass Combo">Wood Inlay / Glass Combo</option>
+                <option value="Raw Sheets / Pipes / Rods">Raw Sheets / Pipes / Rods</option>
+              </select>
+            </div>
+          </div>
+          <div class="ss-field" style="margin-bottom:0;">
+            <label for="sfNotes">Dimensions (Running Ft / Sq Ft), Gauge or Site Location</label>
+            <textarea id="sfNotes" rows="3" placeholder="e.g., 65 running ft balcony glass railing in SS 304 + 12x7 ft wooden-SS sliding main gate at Peenya..."></textarea>
+          </div>
+        </div>
+
+        <aside class="ss-funnel-summary">
+          <h4>📋 Live Fabrication Enquiry Preview</h4>
+          <div class="ss-preview" id="ssPreview"></div>
+          <button type="submit" class="ss-wa-btn" style="width:100%; padding:12px 16px;">📲 Get Fabrication Quote on WhatsApp</button>
+          <a class="ss-call-btn" href="tel:9620390314">📞 Call Fabrication Desk: 9620390314</a>
+        </aside>
+      </form>
+    </section>
+  </div>
+</main>
+
+<!-- Quote Drawer -->
+<div class="ss-drawer-backdrop" id="ssDrawerBackdrop" aria-hidden="true">
+  <aside class="ss-drawer" role="dialog" aria-label="SS Fabrication Quote List">
+    <div class="ss-drawer-head">
+      <h3>📝 Fabrication Quote List</h3>
+      <button type="button" class="ss-drawer-close" id="ssCloseDrawer" aria-label="Close">&times;</button>
+    </div>
+    <div class="ss-drawer-body">
+      <p id="ssDrawerEmpty" style="text-align:center; color:var(--ss-muted); padding:32px 8px;">No products added yet. Click <strong>+ Add to Quote</strong> on any card.</p>
+      <ul class="ss-drawer-list" id="ssDrawerList"></ul>
+    </div>
+    <div class="ss-drawer-foot">
+      <input type="text" id="ssDrawerNote" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; box-sizing:border-box;" placeholder="Optional: Grade (304/202), running ft &amp; Bengaluru area">
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="ssClearQuote" style="background:#e2e8f0; border:none; border-radius:9px; padding:10px 14px; font-weight:700; cursor:pointer;">Clear</button>
+        <a class="ss-wa-btn" id="ssSendDrawer" style="flex:1;" href="https://wa.me/918095186229" target="_blank" rel="noopener">📲 Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
 
 <footer>
   <div class="footer-grid">
     <div>
-      <h4>Mahalakshmi Steel Hardware & Fabrication</h4>
+      <h4>Mahalakshmi Steel Hardware &amp; Fabrication</h4>
       <p>Quality Materials, Strong Solutions, Reliable Service!</p>
       <p style="margin-top:8px;">No. 48, Ground Floor, KIADB Road, Opp. T Dasarahalli Lake, Chokkasandra, Peenya, Bengaluru, Karnataka – 560057</p>
       <div class="social-row">
@@ -195,7 +1042,7 @@
       <p><a href="blogs.html">Blogs</a> | <a href="faq.html">FAQ</a> | <a href="terms.html">Terms</a></p>
     </div>
     <div>
-      <h4>Contact & Instant Lead Desk</h4>
+      <h4>Contact &amp; Instant Lead Desk</h4>
       <p>📞 <a href="tel:9620390314">9620390314</a> / <a href="tel:8095186229">8095186229</a> / <a href="tel:9741849803">9741849803</a></p>
       <p>✉️ <a href="mailto:mahalakshmisteelhardwareandfab@gmail.com">mahalakshmisteelhardwareandfab@gmail.com</a></p>
       <p style="margin-top:10px;"><a class="social-btn soc-g" href="https://g.page/r/CcgZUCQwtE2BEBM/review" target="_blank" rel="noopener">⭐ Review Us on Google</a></p>
@@ -207,5 +1054,155 @@
   <a href="tel:9620390314" class="call">📞 Call Now</a>
   <a href="https://wa.me/918095186229?text=Hi%20Mahalakshmi%20Steel%20Hardware%2C%20I%20need%20a%20quote." target="_blank" rel="noopener" class="wa">💬 WhatsApp Quote</a>
 </div>
+
+<script>
+  (function () {
+    const navToggle = document.getElementById('ssNavToggle');
+    const mainNav = document.getElementById('ssMainNav');
+    navToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('ss-nav-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    const searchInput = document.getElementById('ssSearch');
+    const clearBtn = document.getElementById('ssClear');
+    const pills = document.querySelectorAll('.ss-pill');
+    const qtags = document.querySelectorAll('.ss-qtag');
+    const cards = document.querySelectorAll('.ss-card');
+    const emptyState = document.getElementById('ssEmpty');
+    const statusEl = document.getElementById('ssStatus');
+    const resetBtn = document.getElementById('ssReset');
+
+    const quoteCount = document.getElementById('ssQuoteCount');
+    const openDrawer = document.getElementById('ssOpenDrawer');
+    const closeDrawer = document.getElementById('ssCloseDrawer');
+    const drawerBackdrop = document.getElementById('ssDrawerBackdrop');
+    const drawerList = document.getElementById('ssDrawerList');
+    const drawerEmpty = document.getElementById('ssDrawerEmpty');
+    const drawerNote = document.getElementById('ssDrawerNote');
+    const clearQuote = document.getElementById('ssClearQuote');
+    const sendDrawer = document.getElementById('ssSendDrawer');
+
+    const sfName = document.getElementById('sfName');
+    const sfPhone = document.getElementById('sfPhone');
+    const sfGrade = document.getElementById('sfGrade');
+    const sfFinish = document.getElementById('sfFinish');
+    const sfNotes = document.getElementById('sfNotes');
+    const ssPreview = document.getElementById('ssPreview');
+    const funnelForm = document.getElementById('ssFunnelForm');
+
+    let activeCat = 'all';
+    const selected = new Set();
+
+    function filterAll() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle('visible', q.length > 0);
+      let shown = 0;
+
+      cards.forEach((c) => {
+        const catOk = activeCat === 'all' || c.dataset.cat === activeCat;
+        const textOk = !q || c.textContent.toLowerCase().includes(q);
+        const visible = catOk && textOk;
+        c.classList.toggle('is-hidden', !visible);
+        if (visible) shown++;
+      });
+
+      emptyState.classList.toggle('visible', shown === 0);
+      resetBtn.style.display = (activeCat !== 'all' || q.length > 0) ? 'inline-block' : 'none';
+      statusEl.innerHTML = q
+        ? `Showing <strong>${shown}</strong> matching product line(s) for "<strong>${searchInput.value.trim()}</strong>"`
+        : `Showing <strong>${shown}</strong> SS Fabrication &amp; Metal Supply line(s) · Click <strong>+ Add to Quote</strong> on any card`;
+    }
+
+    function buildMsg() {
+      const lines = [
+        'Hi Mahalakshmi Steel Hardware, I need an SS Fabrication / Metal quote:',
+        `• Name/Company: ${sfName.value.trim() || '[Your Name]'}`,
+        `• Phone: ${sfPhone.value.trim() || '[Mobile]'}`,
+        `• Jindal Grade: ${sfGrade.value}`,
+        `• Finish/Type: ${sfFinish.value}`
+      ];
+      if (selected.size > 0) {
+        lines.push('• Selected Products/Services:');
+        Array.from(selected).forEach((item, i) => lines.push(`  ${i + 1}. ${item}`));
+      }
+      if (sfNotes.value.trim()) lines.push(`• Measurements / Notes: ${sfNotes.value.trim()}`);
+      return lines.join('\n');
+    }
+
+    function syncUI() {
+      quoteCount.textContent = selected.size;
+      cards.forEach((c) => {
+        const on = selected.has(c.dataset.name);
+        c.classList.toggle('is-selected', on);
+        c.querySelector('.ss-add-btn').textContent = on ? '✓ Added to Quote' : '+ Add to Quote';
+      });
+      drawerList.innerHTML = '';
+      drawerEmpty.style.display = selected.size ? 'none' : 'block';
+      selected.forEach((name) => {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.textContent = name;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.style.cssText = 'background:none;border:none;color:#dc2626;font-weight:700;cursor:pointer;';
+        rm.textContent = 'Remove';
+        rm.onclick = () => { selected.delete(name); syncUI(); };
+        li.appendChild(span);
+        li.appendChild(rm);
+        drawerList.appendChild(li);
+      });
+      const note = drawerNote.value.trim();
+      let dMsg = 'Hi Mahalakshmi Steel Hardware, please share SS fabrication / metal prices for:\n' +
+        (selected.size ? Array.from(selected).map((n, i) => `${i + 1}. ${n}`).join('\n') : 'SS Fabrication Works');
+      if (note) dMsg += `\n\nNotes: ${note}`;
+      sendDrawer.href = `https://wa.me/918095186229?text=${encodeURIComponent(dMsg)}`;
+      ssPreview.textContent = buildMsg();
+    }
+
+    pills.forEach((p) => p.addEventListener('click', () => {
+      pills.forEach((x) => x.classList.remove('active'));
+      p.classList.add('active');
+      activeCat = p.dataset.cat;
+      filterAll();
+    }));
+    qtags.forEach((t) => t.addEventListener('click', () => {
+      activeCat = 'all';
+      pills.forEach((x) => x.classList.toggle('active', x.dataset.cat === 'all'));
+      searchInput.value = t.dataset.query;
+      filterAll();
+    }));
+    searchInput.addEventListener('input', filterAll);
+    clearBtn.addEventListener('click', () => { searchInput.value = ''; filterAll(); });
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = ''; activeCat = 'all';
+      pills.forEach((x) => x.classList.toggle('active', x.dataset.cat === 'all'));
+      filterAll();
+    });
+
+    document.querySelectorAll('.ss-add-btn').forEach((b) => b.addEventListener('click', () => {
+      const n = b.closest('.ss-card').dataset.name;
+      selected.has(n) ? selected.delete(n) : selected.add(n);
+      syncUI();
+    }));
+
+    openDrawer.addEventListener('click', () => drawerBackdrop.classList.add('open'));
+    closeDrawer.addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+    drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open'); });
+    clearQuote.addEventListener('click', () => { selected.clear(); drawerNote.value = ''; syncUI(); });
+    drawerNote.addEventListener('input', syncUI);
+
+    [sfName, sfPhone, sfGrade, sfFinish, sfNotes].forEach((el) => {
+      el.addEventListener('input', syncUI);
+      el.addEventListener('change', syncUI);
+    });
+    funnelForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.open(`https://wa.me/918095186229?text=${encodeURIComponent(buildMsg())}`, '_blank', 'noopener');
+    });
+
+    syncUI();
+  })();
+</script>
 </body>
 </html>
